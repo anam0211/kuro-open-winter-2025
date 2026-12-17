@@ -2621,7 +2621,8 @@ function netPeerErrorText(err) {
   if (t === 'peer-unavailable') return 'Không tìm thấy phòng – link đã hết hạn hoặc chủ phòng đã thoát trang.';
   if (t === 'browser-incompatible') return 'Trình duyệt này không hỗ trợ kết nối trực tiếp (WebRTC).';
   if (t === 'timeout') return 'Không thể kết nối hai máy (mạng chặn P2P). Hãy để chủ phòng giữ trang game mở, rồi thử cả hai cùng một mạng Wi-Fi hoặc tắt VPN.';
-  if (t === 'full') return 'Phòng này đã đủ 2 người.';
+  if (t === 'full') return 'Phòng này đang có trận đấu với người khác.';
+  if (t === 'replaced') return 'Link này vừa được mở ở trình duyệt khác (ví dụ Chrome). Hãy chơi tiếp ở trình duyệt đó.';
   if (t === 'lib') return 'Không tải được thư viện kết nối. Kiểm tra mạng rồi thử lại.';
   return 'Không kết nối được máy chủ trung gian. Kiểm tra mạng rồi thử lại.';
 }
@@ -2652,7 +2653,14 @@ function netHost() {
       peer.on('open', () => { if (MP.peer !== peer) return; OL.status = 'waiting'; OL.link = shareLink(code); onlineRender(); });
       peer.on('connection', conn => {
         if (MP.peer !== peer) return;
-        if (MP.conn && MP.open) { conn.on('open', () => { try { conn.send({ t: 'full' }); } catch (e) { /* ignore */ } setTimeout(() => conn.close(), 400); }); return; }
+        if (MP.conn && MP.open) {
+          if (game.mode === 'online' && game.running) { conn.on('open', () => { try { conn.send({ t: 'full' }); } catch (e) { /* ignore */ } setTimeout(() => conn.close(), 400); }); return; }
+          // Still in the lobby: the newest join wins (e.g. the link was opened in Zalo first, then again in Chrome)
+          const old = MP.conn; MP.conn = null; MP.open = false; MP.opp = null;
+          try { old.send({ t: 'replaced' }); } catch (e) { /* ignore */ }
+          setTimeout(() => { try { old.close(); } catch (e) { /* ignore */ } }, 400);
+          OL.status = 'waiting'; onlineRender();
+        }
         netBind(conn);
       });
       peer.on('error', err => {
@@ -2728,6 +2736,7 @@ function netOnData(d) {
         MP.opp = sanitizeProfile(d); OL.points = [7, 11, 21].includes(d.points) ? d.points : 11; OL.games = d.games === 3 ? 3 : 1; onlineRender();
       } break;
     case 'full': netFail({ type: 'full' }); break;
+    case 'replaced': netFail({ type: 'replaced' }); break;
     case 'start': if (MP.role === 'guest') netStartGuest(d); break;
     case 's': if (MP.role === 'guest') netApplySnapshot(d); break;
     case 'i': if (MP.role === 'host') { MP.rin.mx = clamp(+d.mx || 0, -1, 1); MP.rin.mz = clamp(+d.mz || 0, -1, 1); } break;
