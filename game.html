@@ -315,6 +315,11 @@ body.touchui #banner .b1{font-size:clamp(1.4rem,4.6vw,2.6rem)}
 .spin{display:inline-block;width:12px;height:12px;border:2px solid var(--primary);border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-1px;margin-right:8px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .mbtn.online .mi{background:linear-gradient(135deg,rgba(79,209,255,.35),rgba(255,156,245,.35))}
+.joinbox{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;font-size:.78rem;color:var(--soft)}
+.joinbox input{width:170px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(2,6,23,.6);color:#fff;font:600 .85rem "Poppins",sans-serif;outline:none}
+.joinbox .btn{padding:8px 14px;font-size:.8rem}
+.rcode{color:var(--accent);letter-spacing:.2em;font-size:.95rem;text-transform:none}
+body.standalone #menuFull,body.standalone #btnFull,body.standalone #olFull{display:none}
 #reStat{text-align:center;font-size:.8rem;color:var(--soft);min-height:1.2em;margin-top:6px}
 </style>
 </head>
@@ -2447,7 +2452,7 @@ const isIOSNoFull = () => !document.documentElement.requestFullscreen && !docume
   && /iPhone|iPod|iPad|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 0 && !navigator.standalone;
 function iosFullTip() {
   $('#toast .ti').textContent = '📱'; $('#toast small').textContent = 'iPhone: chơi toàn màn hình';
-  $('#toastText').innerHTML = 'Bấm nút Chia sẻ <b>⬆︎</b> của Safari → <b>Thêm vào MH chính</b>,<br>rồi mở game từ biểu tượng Kuro Arena.';
+  $('#toastText').innerHTML = 'Bấm nút Chia sẻ <b>⬆︎</b> của Safari → <b>Thêm vào MH chính</b>,<br>rồi mở game từ biểu tượng Kuro Arena.<br>Được mời đấu online: vào Thách đấu online → nhập mã phòng.';
   const t = $('#toast'); t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.classList.remove('show'); $('#toast small').textContent = 'Thành tích mới'; }, 6500);
 }
 function toggleFullscreen() {
@@ -2463,6 +2468,7 @@ function syncSoundBtn() { $('#btnSound').classList.toggle('off', !ST.sound); $('
 $('#btnPause').addEventListener('click', () => { Sound.ui(); togglePause(); });
 $('#btnSound').addEventListener('click', () => { ST.sound = !ST.sound; persist(); Sound.resume(); Sound.applyVolume(); syncSoundBtn(); Sound.ui(); });
 $('#btnFull').addEventListener('click', toggleFullscreen);
+if (navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)) document.body.classList.add('standalone');
 $('#menuFull').addEventListener('click', () => { Sound.ui(); toggleFullscreen(); });
 $('#pResume').addEventListener('click', () => { Sound.ui(); togglePause(false); });
 $('#pRestart').addEventListener('click', () => {
@@ -2924,6 +2930,7 @@ function renderOnline() {
   el.innerHTML = `<h2>${host ? 'THÁCH ĐẤU <span>ONLINE</span>' : 'LỜI <span>THÁCH ĐẤU</span>'}</h2>
     <p class="sub">${host ? 'Tạo link rồi gửi cho bạn bè qua Zalo, Messenger… Khi bạn ấy mở link, hai máy kết nối trực tiếp với nhau và bạn bấm Bắt đầu.' : 'Bạn được mời vào một trận cầu lông online. Đặt tên, chọn ảnh mặt và tay vợt rồi chờ chủ phòng bắt đầu.'}</p>
     <div id="olStat"></div>
+    ${host ? `<div class="joinbox"><span>Được mời? Nhập mã phòng hoặc dán link:</span><input id="olCode" maxlength="80" placeholder="VD: ab3k9x" autocomplete="off" autocapitalize="off"><button class="btn" id="olJoin">Vào phòng</button></div>` : ''}
     <div class="profs">${profHTML(1, 'Hồ sơ của bạn (ảnh mặt ghép lên nhân vật)')}</div>
     <h4>Tay vợt</h4><div class="cgrid" id="olChars">${CHARS.map(c => charCard(c, c.id === OL.char)).join('')}</div>
     ${host ? `<div class="opts"><div><h4>Số điểm mỗi game</h4>${pills('points', [[7, '7 điểm'], [11, '11 điểm'], [21, '21 điểm']], OL.points)}</div>
@@ -2931,6 +2938,15 @@ function renderOnline() {
     <div class="actions" id="olAct"></div>`;
   paintPortraits(el);
   bindProf(el, netSendProfile);
+  const jb = el.querySelector('#olJoin');
+  if (jb) {
+    const go = () => {
+      const v = el.querySelector('#olCode').value.trim().toLowerCase(), m = v.match(/room=([a-z0-9]{6})/) || v.match(/^([a-z0-9]{6})$/);
+      if (!m) { el.querySelector('#olCode').focus(); el.querySelector('#olCode').style.borderColor = 'var(--red)'; return; }
+      Sound.ui(); netClose(false); openOnline('guest', m[1]);
+    };
+    jb.addEventListener('click', go); el.querySelector('#olCode').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  }
   el.querySelector('#olChars').addEventListener('click', e => {
     const b = e.target.closest('.ccard'); if (!b) return; Sound.ui();
     OL.char = ST.char = b.dataset.id; persist();
@@ -2951,7 +2967,7 @@ function onlineRender() {
   } else if (OL.status === 'loading') s = `<div class="ostat"><i class="spin"></i>${host ? 'Đang tạo phòng…' : `Đang kết nối tới người thách đấu…${OL.attempt ? ` (thử lại lần ${OL.attempt}/3)` : ''}`}</div>`;
   else if (host && OL.status === 'idle') a += `<button class="btn primary" id="olCreate">🔗 Tạo link thách đấu</button>`;
   else if (host) {
-    s = `<div class="ostat"><b>Link thách đấu – gửi cho đối thủ</b><div class="linkbox"><input readonly id="olLink" value="${esc(OL.link)}">
+    s = `<div class="ostat"><b>Link thách đấu – gửi cho đối thủ · Mã phòng: <span class="rcode">${esc(MP.code)}</span></b><div class="linkbox"><input readonly id="olLink" value="${esc(OL.link)}">
       <button class="btn" id="olCopy">📋 Sao chép</button>${navigator.share ? '<button class="btn" id="olShare">📤 Chia sẻ</button>' : ''}</div>
       ${opp ? oppCard(opp, 'Đối thủ đã vào phòng') : '<span><i class="spin"></i>Đang chờ đối thủ mở link… (giữ trang này mở)</span>'}</div>`;
     if (opp && MP.open) a += `<button class="btn primary" id="olStart">▶ Bắt đầu trận đấu</button>`;
