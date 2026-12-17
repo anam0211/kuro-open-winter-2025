@@ -2576,7 +2576,10 @@ function showVS(label) {
 // ---------- Online challenge: shareable link, 2 devices, P2P via PeerJS (WebRTC) ----------
 // The host simulates the match; the guest sends its stick/buttons and draws the host's snapshots.
 const PEER_PREFIX = 'kuroba-arena-';
-const PEER_OPTS = { debug: 0, config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: 'stun:global.stun.twilio.com:3478' }] } };
+// TURN relay: used only when the two networks cannot connect directly (common on 4G / strict routers).
+// Fill in credentials from a TURN provider, e.g. { urls: 'turn:host:443?transport=tcp', username: '...', credential: '...' }
+const TURN_SERVERS = [];
+const PEER_OPTS = { debug: 0, config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: 'stun:global.stun.twilio.com:3478' }, ...TURN_SERVERS] } };
 let peerLib = null;
 function loadPeerJS() {
   if (window.Peer) return Promise.resolve();
@@ -2614,7 +2617,7 @@ function netPeerErrorText(err) {
   const t = err && err.type;
   if (t === 'peer-unavailable') return 'Không tìm thấy phòng – link đã hết hạn hoặc chủ phòng đã thoát trang.';
   if (t === 'browser-incompatible') return 'Trình duyệt này không hỗ trợ kết nối trực tiếp (WebRTC).';
-  if (t === 'timeout') return 'Không thể kết nối trực tiếp hai máy (mạng chặn P2P). Thử Wi-Fi khác, tắt VPN hoặc dùng 4G.';
+  if (t === 'timeout') return 'Không thể kết nối hai máy (mạng chặn P2P). Hãy để chủ phòng giữ trang game mở, rồi thử cả hai cùng một mạng Wi-Fi hoặc tắt VPN.';
   if (t === 'full') return 'Phòng này đã đủ 2 người.';
   if (t === 'lib') return 'Không tải được thư viện kết nối. Kiểm tra mạng rồi thử lại.';
   return 'Không kết nối được máy chủ trung gian. Kiểm tra mạng rồi thử lại.';
@@ -2660,20 +2663,30 @@ function netHost() {
     open(0);
   }).catch(() => netFail({ type: 'lib' }));
 }
-function netJoin(code) {
+function netJoin(code, attempt = 0) {
   netClose(false);
-  OL.status = 'loading'; OL.err = ''; onlineRender();
+  OL.status = 'loading'; OL.err = ''; OL.attempt = attempt; onlineRender();
+  // The host's page may be frozen for a moment (e.g. it switched to Zalo to send the link): retry a few times before giving up
+  const retry = err => {
+    if (attempt < 3 && err && (err.type === 'timeout' || err.type === 'peer-unavailable')) { netClose(false); setTimeout(() => { if (isScreenOpen('scrOnline') && !MP.role) netJoin(code, attempt + 1); }, 1500); }
+    else netFail(err);
+  };
   loadPeerJS().then(() => {
     const peer = new window.Peer(PEER_OPTS);
     MP.peer = peer; MP.role = 'guest'; MP.code = code; MP.closing = false;
     peer.on('open', () => {
       if (MP.peer !== peer) return;
       netBind(peer.connect(PEER_PREFIX + code, { reliable: true, serialization: 'json' }));
-      setTimeout(() => { if (MP.peer === peer && !MP.open) netFail({ type: 'timeout' }); }, 16000);
+      setTimeout(() => { if (MP.peer === peer && !MP.open) retry({ type: 'timeout' }); }, 15000);
     });
-    peer.on('error', err => { if (MP.peer === peer) netFail(err); });
+    peer.on('error', err => { if (MP.peer === peer) retry(err); });
   }).catch(() => netFail({ type: 'lib' }));
 }
+// When the host comes back to the tab, make sure its room is registered again on the signalling server
+document.addEventListener('visibilitychange', () => {
+  const pr = MP.peer;
+  if (!document.hidden && MP.role === 'host' && pr && pr.disconnected && !pr.destroyed) { try { pr.reconnect(); } catch (e) { /* ignore */ } }
+});
 function netClose(sayBye) {
   if (sayBye) MP.send({ t: 'bye' });
   MP.closing = true;
@@ -2923,7 +2936,7 @@ function onlineRender() {
   if (OL.status === 'error') {
     s = `<div class="ostat err">⚠️ ${esc(OL.err)}</div>`;
     a += host ? `<button class="btn primary" id="olCreate">↻ Tạo link mới</button>` : `<button class="btn primary" id="olRetry">↻ Thử kết nối lại</button>`;
-  } else if (OL.status === 'loading') s = `<div class="ostat"><i class="spin"></i>${host ? 'Đang tạo phòng…' : 'Đang kết nối tới người thách đấu…'}</div>`;
+  } else if (OL.status === 'loading') s = `<div class="ostat"><i class="spin"></i>${host ? 'Đang tạo phòng…' : `Đang kết nối tới người thách đấu…${OL.attempt ? ` (thử lại lần ${OL.attempt}/3)` : ''}`}</div>`;
   else if (host && OL.status === 'idle') a += `<button class="btn primary" id="olCreate">🔗 Tạo link thách đấu</button>`;
   else if (host) {
     s = `<div class="ostat"><b>Link thách đấu – gửi cho đối thủ</b><div class="linkbox"><input readonly id="olLink" value="${esc(OL.link)}">
