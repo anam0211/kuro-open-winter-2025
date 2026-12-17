@@ -253,6 +253,65 @@ table.st td.w{color:var(--lime);font-weight:700}
 }
 @media (max-height:700px){ .cst{display:none} .panel .sub{margin-bottom:10px} }
 @media (max-height:480px){ .ccard canvas,.crand{width:56px;height:66px} #rallyBox{top:6px} }
+/* ---------- Mobile: keep the court clear ---------- */
+body.touchui #hintBar{display:none}
+body.touchui #scoreboard{min-width:0;transform:scale(.74);transform-origin:top left}
+body.touchui .sb-head,body.touchui .sb-foot{display:none}
+body.touchui .ibtn{width:34px;height:34px;border-radius:10px;opacity:.85}
+body.touchui #topBtns{gap:6px}
+body.touchui #rallyBox{padding:3px 12px;font-size:.6rem}
+body.touchui #banner{top:22%}
+body.touchui #banner .b1{font-size:clamp(1.4rem,4.6vw,2.6rem)}
+
+/* ---------- Profile (nick + face photo) ---------- */
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px 18px}
+.prow{display:flex;align-items:center;gap:12px}
+.pav{position:relative;width:58px;height:58px;border-radius:50%;flex:none;cursor:pointer;border:2px dashed rgba(79,209,255,.6);display:grid;place-items:center;
+  overflow:hidden;background:rgba(255,255,255,.04);font-size:1.4rem;transition:border-color .15s}
+.pav:hover{border-color:var(--accent)}
+.pav.has{border-style:solid;border-color:var(--primary)}
+.pav img{width:100%;height:100%;object-fit:cover}
+.pav input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pin{flex:1;min-width:0}
+.pnick{width:100%;max-width:280px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(2,6,23,.6);color:#fff;font:inherit;font-size:.9rem;outline:none}
+.pnick:focus{border-color:var(--primary)}
+.pin small{display:block;margin-top:4px;font-size:.68rem;color:var(--muted)}
+.pin small a{color:var(--accent)}
+
+/* ---------- VS splash ---------- */
+#vs{position:fixed;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;gap:clamp(14px,6vw,80px);pointer-events:none;opacity:0;
+  transition:opacity .35s;background:radial-gradient(ellipse at center,rgba(2,6,23,.7),rgba(2,6,23,.25) 75%)}
+#vs.show{opacity:1}
+.vs-p{display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateX(-70px);transition:transform .6s cubic-bezier(.2,1.4,.4,1);max-width:34vw;text-align:center}
+.vs-p.r{transform:translateX(70px)}
+#vs.show .vs-p{transform:none}
+.vs-face{width:clamp(84px,19vmin,160px);height:clamp(84px,19vmin,160px);border-radius:50%;border:4px solid var(--c,#4fd1ff);box-shadow:0 0 34px var(--c,#4fd1ff);
+  overflow:hidden;background:radial-gradient(circle at 50% 30%,#1b2a5a,#070d24);display:grid;place-items:center;flex:none}
+.vs-face img,.vs-face canvas{width:100%;height:100%;object-fit:cover}
+.vs-p b{font-weight:900;font-size:clamp(1rem,3.4vw,1.8rem);letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.vs-p small{font-size:.68rem;letter-spacing:.2em;color:var(--soft);text-transform:uppercase}
+.vs-c{text-align:center}
+.vs-c b{display:block;font-weight:900;font-style:italic;font-size:clamp(2.4rem,9vw,5rem);line-height:1;
+  background:linear-gradient(120deg,#fff,var(--primary) 45%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 22px rgba(255,156,245,.5))}
+.vs-c small{display:block;margin-top:8px;font-size:.7rem;letter-spacing:.24em;color:var(--soft);text-transform:uppercase}
+
+/* ---------- Online lobby ---------- */
+.ostat{margin:4px 0 8px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);font-size:.85rem;color:var(--soft)}
+.ostat.err{border-color:rgba(255,107,107,.5);color:#fecaca}
+.ostat>b{display:block;color:#fff;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+.linkbox{display:flex;gap:8px;align-items:center;margin:8px 0 10px;flex-wrap:wrap}
+.linkbox input{flex:1;min-width:190px;padding:9px 12px;border-radius:10px;border:1px solid rgba(79,209,255,.5);background:rgba(2,6,23,.7);color:var(--primary);font:600 .82rem "Poppins",sans-serif}
+.linkbox .btn{padding:8px 14px;font-size:.8rem}
+.oppc{display:flex;align-items:center;gap:12px}
+.oppc .vs-face{width:56px;height:56px;border-width:3px;box-shadow:0 0 16px var(--c)}
+.oppc small{display:block;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.oppc b{display:block;color:#fff;font-size:1.05rem}
+.oppc em{font-style:normal;font-size:.72rem;color:var(--muted)}
+.ow{margin-top:8px}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--primary);border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-1px;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mbtn.online .mi{background:linear-gradient(135deg,rgba(79,209,255,.35),rgba(255,156,245,.35))}
+#reStat{text-align:center;font-size:.8rem;color:var(--soft);min-height:1.2em;margin-top:6px}
 </style>
 </head>
 <body>
@@ -276,6 +335,7 @@ table.st td.w{color:var(--lime);font-weight:700}
   <div id="banner"><div class="b1"></div><div class="b2"></div></div>
   <div id="hintBar"></div>
 </div>
+<div id="vs"></div>
 <div id="toast"><span class="ti">🏅</span><span><small>Thành tích mới</small><b id="toastText"></b></span></div>
 
 <!-- ================= Touch controls ================= -->
@@ -298,6 +358,7 @@ table.st td.w{color:var(--lime);font-weight:700}
       <button class="mbtn play" data-go="play"><span class="mi">▶</span><span><b>PLAY</b><small>Quick Match – đấu với AI</small></span></button>
       <button class="mbtn" data-go="tour"><span class="mi">🏆</span><span><b>TOURNAMENT</b><small>Giải KURO Open Winter – 3 vòng đấu</small></span></button>
       <button class="mbtn" data-go="train"><span class="mi">🎯</span><span><b>TRAINING</b><small>Luyện smash, phát cầu, bỏ nhỏ, phản xạ</small></span></button>
+      <button class="mbtn online" data-go="online"><span class="mi">🌐</span><span><b>THÁCH ĐẤU ONLINE</b><small>Gửi link mời bạn bè – đấu trên 2 máy</small></span></button>
       <button class="mbtn" data-go="local"><span class="mi">👥</span><span><b>2 PLAYERS</b><small>Hai người chơi trên một bàn phím</small></span></button>
       <button class="mbtn" data-go="settings"><span class="mi">⚙️</span><span><b>SETTINGS</b><small>Âm thanh, hiệu ứng, đồ họa</small></span></button>
     </div>
@@ -313,6 +374,7 @@ table.st td.w{color:var(--lime);font-weight:700}
 <section class="screen" id="scrSetup"><div class="panel" id="setupPanel"></div></section>
 <section class="screen" id="scrTour"><div class="panel" id="tourPanel"></div></section>
 <section class="screen" id="scrTrain"><div class="panel" id="trainPanel"></div></section>
+<section class="screen" id="scrOnline"><div class="panel" id="onlinePanel"></div></section>
 <section class="screen" id="scrSettings"><div class="panel sm" id="settingsPanel"></div></section>
 <section class="screen" id="scrHelp"><div class="panel" id="helpPanel"></div></section>
 <section class="screen" id="scrRecords"><div class="panel" id="recordsPanel"></div></section>
@@ -359,8 +421,9 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 
 // ---------- Persistence ----------
 const STORE_KEY = 'kuroBadmintonArena.v1';
-const DEF_SETTINGS = { sound: true, volume: 0.8, crowd: true, hint: true, timing: true, shake: true, slowmo: true, quality: 'high', points: 11, games: 1, difficulty: 'normal', char: 'an', seenHelp: false };
-const DEF_RECORDS = { played: 0, wins: 0, losses: 0, bestRally: 0, smashes: 0, smashWinners: 0, maxSmash: 0, perfects: 0, titles: 0, localPlayed: 0, hardWins: 0,
+const DEF_SETTINGS = { sound: true, volume: 0.8, crowd: true, hint: true, timing: true, shake: true, slowmo: true, quality: 'high', points: 11, games: 1, difficulty: 'normal', char: 'an', seenHelp: false,
+  music: true, musicVol: 0.5, nick: '', avatar: '', nick2: '', avatar2: '' };
+const DEF_RECORDS = { played: 0, wins: 0, losses: 0, bestRally: 0, smashes: 0, smashWinners: 0, maxSmash: 0, perfects: 0, titles: 0, localPlayed: 0, hardWins: 0, onlinePlayed: 0, onlineWins: 0,
   training: { smash: 0, serve: 0, drop: 0, reflex: 0 }, ach: {}, tour: null };
 function loadSave() {
   let d = {};
@@ -408,6 +471,7 @@ const ACH = [
   { id: 'shutout', i: '🧊', name: 'Trắng tay', desc: 'Thắng một game mà đối thủ không ghi điểm.' },
   { id: 'trainee', i: '📚', name: 'Chăm chỉ luyện tập', desc: 'Hoàn thành cả 4 bài tập Training.' },
   { id: 'local', i: '👥', name: 'Đối đầu tại chỗ', desc: 'Chơi một trận 2 người.' },
+  { id: 'online', i: '🌐', name: 'Cao thủ online', desc: 'Thắng một trận thách đấu online.' },
 ];
 
 // ---------- Physics constants ----------
@@ -438,7 +502,62 @@ function computeCamera() {
 
 // ---------- Audio (Web Audio API, synthesized) ----------
 const Sound = (() => {
-  let ac = null, master = null, sfx = null, noiseBuf = null, crowdGain = null;
+  let ac = null, master = null, sfx = null, noiseBuf = null, crowdGain = null, musicGain = null, musBus = null, delayIn = null;
+  // ---- Background music: procedural synthwave loop (no audio files, no licensing) ----
+  const MUS = { on: false, mode: 'menu', step: 0, next: 0, timer: 0 };
+  const SIXT = 60 / 116 / 4;
+  const CHORDS = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]];
+  const ROOTS = [33, 29, 36, 31];
+  const BASS = [0, -1, 12, -1, 0, 0, 12, -1, 0, -1, 12, -1, 0, 7, 12, 10];
+  const ARP = [0, 1, 2, 1, 0, 2, 1, 2];
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  function initMusic() {
+    musicGain = ac.createGain(); musicGain.gain.value = 0; musicGain.connect(master);
+    musBus = ac.createGain(); musBus.connect(musicGain);
+    const dl = ac.createDelay(1); dl.delayTime.value = SIXT * 3;
+    const fb = ac.createGain(); fb.gain.value = 0.3; const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400;
+    delayIn = ac.createGain(); delayIn.gain.value = 0.35; delayIn.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(musBus);
+  }
+  function mv(type, freq, t, dur, vol, cut, attack, toDelay, detune) {
+    const o = ac.createOscillator(); o.type = type; o.frequency.value = freq; if (detune) o.detune.value = detune;
+    const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + attack); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    let n = o; if (cut) { const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = cut; o.connect(f); n = f; }
+    n.connect(g); g.connect(musBus); if (toDelay) g.connect(delayIn);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  function mnoise(t, dur, type, freq, vol) {
+    const s = ac.createBufferSource(); s.buffer = noiseBuf; const f = ac.createBiquadFilter(); f.type = type; f.frequency.value = freq;
+    const g = ac.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f).connect(g).connect(musBus); s.start(t, Math.random()); s.stop(t + dur + 0.02);
+  }
+  function kick(t) {
+    const o = ac.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.16);
+    const g = ac.createGain(); g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28); o.connect(g).connect(musBus); o.start(t); o.stop(t + 0.3);
+  }
+  function playStep(s, t) {
+    const bar = (s >> 4) & 3, st = s & 15, ch = CHORDS[bar], root = ROOTS[bar], match = MUS.mode === 'match';
+    if (st === 0) for (const n of ch) { mv('sawtooth', mtof(n), t, SIXT * 16, 0.02, 1000, 0.4, false, -8); mv('sawtooth', mtof(n), t, SIXT * 16, 0.02, 1000, 0.4, false, 8); }
+    if (st % 2 === 0 || match) mv(match ? 'square' : 'triangle', mtof(ch[ARP[st % 8]] + 12 + (bar === 3 && st >= 12 ? 12 : 0)), t, SIXT * 0.9, match ? 0.018 : 0.035, match ? 2400 : 0, 0.004, true, 0);
+    if (match) { const b = BASS[st]; if (b >= 0) mv('sawtooth', mtof(root + 12 + b), t, SIXT * 0.9, 0.065, 420, 0.004, false, 0); }
+    else if (st === 0 || st === 8) mv('triangle', mtof(root + 12), t, SIXT * 7, 0.06, 0, 0.02, false, 0);
+    if (match) {
+      if (st % 4 === 0) kick(t);
+      if (st === 4 || st === 12) mnoise(t, 0.16, 'bandpass', 1800, 0.16);
+      if (st % 2 === 1) mnoise(t, 0.04, 'highpass', 7000, 0.045);
+    }
+  }
+  function sched() {
+    if (!ac || !MUS.on) return;
+    const now = ac.currentTime;
+    if (MUS.next < now - 0.05 || !ST.music || !ST.sound) { MUS.next = now + 0.05; if (!ST.music || !ST.sound) return; }
+    while (MUS.next < now + 0.15) { playStep(MUS.step, MUS.next); MUS.next += SIXT; MUS.step = (MUS.step + 1) % 64; }
+  }
+  function music(mode) {
+    if (mode) MUS.mode = mode;
+    if (!ac) return;
+    applyVolume();
+    if (!MUS.on && ST.music) { MUS.on = true; MUS.step = 0; MUS.next = ac.currentTime + 0.08; MUS.timer = setInterval(sched, 30); }
+  }
   function init() {
     if (ac) return;
     try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; return; }
@@ -451,10 +570,15 @@ const Sound = (() => {
     const f2 = ac.createBiquadFilter(); f2.type = 'lowpass'; f2.frequency.value = 1800;
     crowdGain = ac.createGain(); crowdGain.gain.value = 0;
     src.connect(f).connect(f2).connect(crowdGain).connect(master); src.start();
+    initMusic();
     applyVolume();
   }
-  function applyVolume() { if (ac) master.gain.setTargetAtTime(ST.sound ? ST.volume : 0, ac.currentTime, 0.05); }
-  function resume() { init(); if (ac && ac.state === 'suspended') ac.resume(); }
+  function applyVolume() {
+    if (!ac) return;
+    master.gain.setTargetAtTime(ST.sound ? ST.volume : 0, ac.currentTime, 0.05);
+    if (musicGain) musicGain.gain.setTargetAtTime(ST.music ? ST.musicVol * (MUS.mode === 'match' ? 0.45 : 0.6) : 0, ac.currentTime, 0.3);
+  }
+  function resume() { init(); if (ac && ac.state === 'suspended') ac.resume(); if (ac) music(); }
   const ok = () => ac && ac.state === 'running' && ST.sound && !game.muteSfx;
   function noise(dur, type, freq, q, vol, attack = 0.002, when = 0, sweepTo = 0) {
     const t = ac.currentTime + when, s = ac.createBufferSource(); s.buffer = noiseBuf;
@@ -471,7 +595,7 @@ const Sound = (() => {
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g).connect(sfx); o.start(t); o.stop(t + dur + 0.05);
   }
   return {
-    resume, applyVolume,
+    resume, applyVolume, music, musicState: () => ({ on: MUS.on, mode: MUS.mode, step: MUS.step, ctx: ac ? ac.state : null }),
     hit(power = 1, kind = '') {
       if (!ok()) return; const v = 0.3 * clamp(power, 0.4, 1.5);
       noise(0.07, 'bandpass', 3000 + power * 600, 1.3, v); tone('triangle', 1500, 380, 0.05, v * 0.55);
@@ -511,6 +635,27 @@ const Sound = (() => {
     setCrowd(level) { if (!ac || !crowdGain) return; const v = (ST.sound && ST.crowd) ? 0.018 + 0.05 * level : 0; crowdGain.gain.setTargetAtTime(v, ac.currentTime, 0.5); },
   };
 })();
+
+// ---------- Online core (host-authoritative P2P, filled in further below) ----------
+const MP = {
+  role: null, peer: null, conn: null, open: false, code: '', lat: 0.06, rtt: 0.12, closing: false,
+  rin: { mx: 0, mz: 0 }, evq: [], lastRecv: 0, sendT: 0, pingT: 0, inT: 0, lastIn: '', opp: null, wantRe: false, oppRe: false, sacc: 0,
+  ev(...a) { if (this.role === 'host' && this.open && game.mode === 'online' && game.running) this.evq.push(a); },
+  send(o) { if (this.conn && this.open) { try { this.conn.send(o); } catch (e) { /* connection closing */ } } },
+  sendInput(force) {
+    const me = netMe(); if (!me) return;
+    readHumanInput(me);
+    const mx = Math.round(me.input.mx * 100) / 100, mz = Math.round(me.input.mz * 100) / 100, k = mx + ',' + mz;
+    if (force || k !== this.lastIn || game.real - this.inT > 0.15) { this.lastIn = k; this.inT = game.real; this.send({ t: 'i', mx, mz }); }
+  }
+};
+const netMe = () => game.players.find(p => p.touch && !p.remote);
+
+// Sounds played by the online host are mirrored to the guest
+const SND_RAW = { ...Sound };
+for (const k of ['hit', 'whoosh', 'whistle', 'cheer', 'ooh', 'score', 'net', 'land', 'squeak', 'fanfare']) {
+  Sound[k] = (...a) => { MP.ev('snd', k, ...a); return SND_RAW[k](...a); };
+}
 
 // ---------- Game state ----------
 const game = {
@@ -639,6 +784,7 @@ class Player {
     this.lunge = 0; this.lungeF = 1; this.lungeS = 0; this.input = { mx: 0, mz: 0 };
     this.idealAbs = -1; this.idealY = 2; this.reachable = false; this.lastQual = null; this.lastQualT = -9; this.perfectStreak = 0;
     this.squeakT = 0; this.frozen = false; this.anim = 0;
+    this.name = char.name; this.avatar = null; this.avatarUrl = ''; this.remote = false; this.touch = false; this.headTag = '';
   }
   get maxSpeed() { return (4.25 + this.char.speed * 0.12) * this.speedMul * (0.74 + 0.26 * Math.sqrt(this.stamina / 100)); }
   reachR() { return 1.0 + 0.2 * clamp(Math.hypot(this.vx, this.vz) / 4.5, 0, 1); }
@@ -703,7 +849,7 @@ function keyDown(map, k) { return map[k].some(c => keys.has(c)); }
 function readHumanInput(p) {
   const km = p.keymap; let mx = 0, mz = 0;
   if (km) { mx = (keyDown(km, 'right') ? 1 : 0) - (keyDown(km, 'left') ? 1 : 0); mz = (keyDown(km, 'up') ? 1 : 0) - (keyDown(km, 'down') ? 1 : 0); }
-  if (p.idx === 0 && touchIn.active) { mx += touchIn.x; mz += touchIn.y; }
+  if (p.touch && touchIn.active) { mx += touchIn.x; mz += touchIn.y; }
   p.input.mx = clamp(mx, -1, 1); p.input.mz = clamp(mz, -1, 1);
 }
 function humanAim(p) {
@@ -713,6 +859,11 @@ function humanAim(p) {
 }
 function playerAction(p, act) {
   if (!game.running || game.paused || !p) return;
+  if (MP.role === 'guest' && game.mode === 'online') {
+    MP.sendInput(true);
+    MP.send({ t: 'a', act, e: p.reachable && p.idealAbs > 0 ? game.time - p.idealAbs : null });
+    return;
+  }
   const r = game.rally;
   if (r.phase === 'serve' && r.server === p.idx) {
     if (act === 'drop') doServe(p, 'short'); else doServe(p, 'high');
@@ -747,22 +898,24 @@ function spawn(type, x, y, z, o = {}) {
   game.particles.push({ type, x, y, z, vx: o.vx || 0, vy: o.vy || 0, vz: o.vz || 0, life: o.life || 0.5, t: 0, col: o.col || '#fff', size: o.size || 0.04, rot: Math.random() * TAU, vr: o.vr || 0 });
 }
 function spawnSparks(x, y, z, col, n, power = 1) {
+  MP.ev('sparks', x, y, z, col, n, power);
   for (let i = 0; i < n; i++) {
     const a = Math.random() * TAU, b = (Math.random() - 0.3) * Math.PI, s = rand(2, 7) * power;
     spawn('spark', x, y, z, { vx: Math.cos(a) * Math.cos(b) * s, vy: Math.sin(b) * s + 1, vz: Math.sin(a) * Math.cos(b) * s, life: rand(0.2, 0.45), col, size: rand(0.02, 0.05) });
   }
 }
-function spawnDust(x, z, n) { for (let i = 0; i < n; i++) spawn('dust', x + rand(-0.2, 0.2), 0.02, z + rand(-0.15, 0.15), { vx: rand(-0.6, 0.6), vy: rand(0.2, 0.6), vz: rand(-0.4, 0.4), life: rand(0.35, 0.6), col: '#c7d2fe', size: rand(0.05, 0.1) }); }
-function spawnFeathers(x, y, z, n) { for (let i = 0; i < n; i++) spawn('feather', x, y, z, { vx: rand(-1.5, 1.5), vy: rand(0.5, 2.2), vz: rand(-1, 1), life: rand(0.8, 1.4), col: '#f8fafc', size: rand(0.05, 0.08), vr: rand(-8, 8) }); }
+function spawnDust(x, z, n) { MP.ev('dust', x, z, n); for (let i = 0; i < n; i++) spawn('dust', x + rand(-0.2, 0.2), 0.02, z + rand(-0.15, 0.15), { vx: rand(-0.6, 0.6), vy: rand(0.2, 0.6), vz: rand(-0.4, 0.4), life: rand(0.35, 0.6), col: '#c7d2fe', size: rand(0.05, 0.1) }); }
+function spawnFeathers(x, y, z, n) { MP.ev('feathers', x, y, z, n); for (let i = 0; i < n; i++) spawn('feather', x, y, z, { vx: rand(-1.5, 1.5), vy: rand(0.5, 2.2), vz: rand(-1, 1), life: rand(0.8, 1.4), col: '#f8fafc', size: rand(0.05, 0.08), vr: rand(-8, 8) }); }
 function spawnConfetti(n) {
   const cols = ['#4fd1ff', '#ff9cf5', '#bef264', '#a5b4fc', '#fde68a', '#ffffff'];
   for (let i = 0; i < n; i++) spawn('confetti', rand(-8, 8), rand(4.5, 8), rand(-3, 4), { vx: rand(-1, 1), vy: rand(-1, 0.5), vz: rand(-0.5, 0.5), life: rand(2.5, 4.5), col: pick(cols), size: rand(0.06, 0.11), vr: rand(-10, 10) });
 }
-function popup(text, x, y, z, col = '#fff', size = 1, life = 1.0) { game.popups.push({ text, x, y, z, col, size, life, t: 0 }); }
-function addShake(px) { if (ST.shake) game.shake = Math.max(game.shake, px); }
-function slowmo(dur, scale) { if (!ST.slowmo || game.mode === 'demo') return; game.slowT = dur; game.timeScale = scale; }
+function popup(text, x, y, z, col = '#fff', size = 1, life = 1.0) { MP.ev('popup', text, x, y, z, col, size, life); game.popups.push({ text, x, y, z, col, size, life, t: 0 }); }
+function addShake(px) { MP.ev('shake', px); if (ST.shake) game.shake = Math.max(game.shake, px); }
+function slowmo(dur, scale) { MP.ev('slowmo', dur, scale); if (!ST.slowmo || game.mode === 'demo') return; game.slowT = dur; game.timeScale = scale; }
 let bannerTimer = 0;
 function banner(main, sub = '', dur = 1.6, warn = false) {
+  MP.ev('banner', main, sub, dur, warn);
   const b = $('#banner'); b.querySelector('.b1').textContent = main; b.querySelector('.b2').textContent = sub;
   b.classList.toggle('warn', !!warn); b.classList.add('show'); clearTimeout(bannerTimer);
   bannerTimer = setTimeout(() => b.classList.remove('show'), dur * 1000);
@@ -868,7 +1021,7 @@ const QUAL = {
 };
 function performHit(p) {
   const sh = game.shuttle, r = game.rally, sw = p.swing;
-  const e = p.idealAbs > 0 ? game.time - p.idealAbs : 0;
+  const e = sw.remoteE != null ? sw.remoteE : p.idealAbs > 0 ? game.time - p.idealAbs : 0;
   const ae = Math.abs(e);
   const q = ae <= 0.055 ? 'perfect' : ae <= 0.13 ? 'good' : (e < 0 ? 'early' : 'late');
   const Q = QUAL[q];
@@ -896,7 +1049,7 @@ function performHit(p) {
   // stamina
   p.useStamina(kind === 'smash' ? (jumping ? 9 : 6) : kind === 'clear' || kind === 'lift' ? 2 : 1);
   // feedback
-  p.lastQual = q; p.lastQualT = game.real;
+  p.lastQual = q; p.lastQualT = game.real; MP.ev('qual', p.idx, q);
   if (q === 'perfect') p.perfectStreak++; else p.perfectStreak = 0;
   const st = game.match && game.match.stats[p.idx];
   if (q === 'perfect' && st) st.perfects++;
@@ -911,7 +1064,7 @@ function performHit(p) {
     addShake(q === 'perfect' ? 9 : 5);
     spawnFeathers(sh.x, sh.y, sh.z, 3);
     if (q === 'perfect' && (p.isHuman || Math.random() < 0.35)) slowmo(0.42, 0.28);
-    if (p.isHuman && game.mode !== 'demo' && game.mode !== 'local') {
+    if (p.isHuman && !p.remote && game.mode !== 'demo' && game.mode !== 'local') {
       if (kmh >= 300) unlock('smash300');
       REC.smashes++; REC.maxSmash = Math.max(REC.maxSmash, kmh);
     }
@@ -925,8 +1078,8 @@ function tryHits() {
     const sw = p.swing;
     if (!sw || sw.hit || sw.t > sw.active || r.lastHitter === p.idx || sideOfX(sh.x) !== p.side) continue;
     if (p.char === COACH) continue;
-    const dx = sh.x - (p.x + p.facing * 0.22), dz = sh.z - p.z, R = p.reachR();
-    if (dx * dx + dz * dz <= R * R && sh.y >= 0.06 && sh.y <= p.reachTop()) { performHit(p); return; }
+    const dx = sh.x - (p.x + p.facing * 0.22), dz = sh.z - p.z, R = p.reachR() + (p.remote ? Math.min(0.8, Math.hypot(sh.vx, sh.vy, sh.vz) * MP.lat) : 0);
+    if (dx * dx + dz * dz <= R * R && sh.y >= 0.06 && sh.y <= p.reachTop() + (p.remote ? 0.25 : 0)) { performHit(p); return; }
   }
 }
 function updateIdeal(p) {
@@ -983,7 +1136,7 @@ function onLand() {
   if (r.netFault || sideOfX(sh.x) === hitter) { winner = opp; reason = 'NET'; }
   else if (r.isServe) { isIn = inServiceBox(sh.x, sh.z, opp, r.boxSign); winner = isIn ? hitter : opp; reason = isIn ? 'IN' : 'LỖI GIAO CẦU'; }
   else { isIn = inSingles(sh.x, sh.z); winner = isIn ? hitter : opp; reason = isIn ? 'IN' : 'OUT'; }
-  game.marks.push({ x: sh.x, z: sh.z, t: 0, ok: isIn });
+  game.marks.push({ x: sh.x, z: sh.z, t: 0, ok: isIn }); MP.ev('mark', sh.x, sh.z, isIn);
   awardPoint(winner, reason, hitter);
 }
 function awardPoint(w, reason, hitter) {
@@ -999,7 +1152,7 @@ function awardPoint(w, reason, hitter) {
   if (reason === 'IN') { S[w].winners++; if (r.lastKind === 'smash' && hitter === w) S[w].smashWinners++; }
   else S[1 - w].errors++;
   m.longestRally = Math.max(m.longestRally, r.count);
-  const humanSolo = game.mode !== 'demo' && game.mode !== 'local';
+  const humanSolo = game.mode !== 'demo' && game.mode !== 'local' && game.mode !== 'online';
   if (humanSolo) {
     if (r.count > REC.bestRally) REC.bestRally = r.count;
     if (r.count >= 20) unlock('rally20');
@@ -1014,10 +1167,10 @@ function awardPoint(w, reason, hitter) {
   const gw = checkGame(m.points[0], m.points[1], m.target);
   if (gw >= 0) {
     m.games[gw]++; m.gameScores.push([m.points[0], m.points[1]]); updateScoreboard();
-    if (m.points[1 - gw] === 0 && game.players[gw].isHuman && game.mode !== 'demo' && m.points[gw] >= 7) unlock('shutout');
+    if (m.points[1 - gw] === 0 && game.players[gw].isHuman && !game.players[gw].remote && game.mode !== 'demo' && m.points[gw] >= 7) unlock('shutout');
     const need = Math.ceil(m.bestOf / 2);
     if (m.games[gw] >= need) { r.phase = 'over'; r.t = 0; m.winner = gw; onMatchEnd(gw); }
-    else { r.phase = 'gameEnd'; r.t = 0; if (game.mode !== 'demo') banner(`GAME ${m.games[0] + m.games[1]}`, `${game.players[gw].char.name} thắng ${m.points[0]}–${m.points[1]}`, 2.6); Sound.whistle(true); }
+    else { r.phase = 'gameEnd'; r.t = 0; if (game.mode !== 'demo') banner(`GAME ${m.games[0] + m.games[1]}`, `${game.players[gw].name} thắng ${m.points[0]}–${m.points[1]}`, 2.6); Sound.whistle(true); }
     if (game.mode === 'demo') { r.phase = 'gameEnd'; r.t = 0; }
   } else if (game.mode !== 'demo') {
     const [a, b] = m.points; const T = m.target;
@@ -1025,7 +1178,7 @@ function awardPoint(w, reason, hitter) {
     if (T === 21 && a === b && a >= 20) banner('DEUCE', `${a} – ${b}`, 1.4);
     else if (gp.length) {
       const i = gp[0], isMatch = m.games[i] + 1 >= Math.ceil(m.bestOf / 2);
-      banner(isMatch ? 'MATCH POINT' : 'GAME POINT', game.players[i].char.name, 1.4, !game.players[i].isHuman && game.mode !== 'local');
+      banner(isMatch ? 'MATCH POINT' : 'GAME POINT', game.players[i].name, 1.4, (!game.players[i].isHuman || game.players[i].remote) && game.mode !== 'local');
     }
   }
 }
@@ -1248,24 +1401,32 @@ function clearWorld() {
 }
 function startMatch(cfg) {
   clearWorld();
-  game.lastCfg = cfg; game.mode = cfg.mode; game.drill = null; game.muteSfx = cfg.mode === 'demo';
+  game.lastCfg = cfg; game.mode = cfg.mode; game.drill = null; game.muteSfx = cfg.mode === 'demo'; game.meIdx = cfg.net === 'guest' ? 1 : 0;
   const p0 = new Player(0, cfg.chars[0], 0), p1 = new Player(1, cfg.chars[1], 1);
   game.players = [p0, p1];
   p0.isHuman = cfg.humans[0]; p1.isHuman = cfg.humans[1];
-  if (cfg.mode === 'local') { p0.keymap = KEYMAP_P1; p1.keymap = KEYMAP_P2; p0.tag = 'P1'; p1.tag = 'P2'; }
-  else if (p0.isHuman) { p0.keymap = KEYMAP_SOLO; p0.tag = 'YOU'; p1.tag = 'CPU'; }
+  const names = cfg.names || [p0.isHuman && cfg.mode !== 'demo' ? myName(cfg.chars[0]) : cfg.chars[0].name, cfg.mode === 'local' ? (ST.nick2 || cfg.chars[1].name) : cfg.chars[1].name];
+  const avs = cfg.avatars || [p0.isHuman && cfg.mode !== 'demo' ? ST.avatar : '', cfg.mode === 'local' ? ST.avatar2 : ''];
+  [p0, p1].forEach((p, i) => { p.name = names[i] || p.char.name; setAvatar(p, avs[i]); });
+  if (cfg.mode === 'local') { p0.keymap = KEYMAP_P1; p1.keymap = KEYMAP_P2; p0.tag = p0.headTag = 'P1'; p1.tag = p1.headTag = 'P2'; }
+  else if (cfg.mode === 'online') {
+    const me = cfg.net === 'guest' ? p1 : p0, op = me === p0 ? p1 : p0;
+    me.keymap = KEYMAP_SOLO; me.touch = true; op.remote = true;
+    me.tag = me.headTag = 'BẠN'; op.tag = 'ONLINE';
+  }
+  else if (p0.isHuman) { p0.keymap = KEYMAP_SOLO; p0.touch = true; p0.tag = 'YOU'; p1.tag = 'CPU'; }
   for (const p of game.players) if (!p.isHuman) { p.ai = new AI(p, cfg.diff); p.speedMul = cfg.diff.speed; }
   game.shuttle = makeShuttle();
   game.match = { target: cfg.target, bestOf: cfg.bestOf, points: [0, 0], games: [0, 0], gameNo: 1, gameScores: [], stats: [mkStats(), mkStats()], longestRally: 0, label: cfg.label, winner: -1 };
   game.rally = newRally();
-  game.rally.server = Math.random() < 0.5 ? 0 : 1;
+  game.rally.server = cfg.server === 0 || cfg.server === 1 ? cfg.server : (Math.random() < 0.5 ? 0 : 1);
   setupServe();
   game.rally.phase = cfg.mode === 'demo' ? 'serve' : 'intro'; game.rally.t = 0;
   game.running = true; game.paused = false;
   if (cfg.mode !== 'demo') {
-    hideScreens(); showHUD(true);
-    banner(`${p0.char.name}  VS  ${p1.char.name}`, cfg.label, 2.0);
-    Sound.cheer(0.7);
+    hideScreens(); showHUD(true); autoFull();
+    showVS(cfg.mode === 'online' ? 'THÁCH ĐẤU ONLINE' : cfg.label);
+    Sound.cheer(0.7); Sound.music('match');
   }
   updateScoreboard();
 }
@@ -1279,6 +1440,7 @@ function startDrill(type) {
   game.mode = 'training'; game.muteSfx = false; game.match = null; game.lastCfg = { mode: 'training', drill: type };
   const p0 = new Player(0, charById(ST.char), 0), coach = new Player(1, COACH, 1);
   p0.isHuman = true; p0.keymap = KEYMAP_SOLO; p0.tag = 'YOU'; coach.tag = 'COACH';
+  p0.touch = true; p0.name = myName(p0.char); setAvatar(p0, ST.avatar); Sound.music('match');
   game.players = [p0, coach]; game.shuttle = makeShuttle(); game.rally = newRally();
   const D = DRILLS[type];
   game.drill = { type, total: D.total, count: 0, fed: 0, score: 0, good: 0, phase: 'wait', targets: drillTargets(type) };
@@ -1286,17 +1448,18 @@ function startDrill(type) {
   if (type === 'serve') { game.rally.server = 0; setupServe(); game.drill.targets = serveTargets(game.rally.boxSign); }
   else { game.rally.phase = 'idle'; p0.x = -3.4; p0.z = 0; game.shuttle.x = coach.x - 0.3; game.shuttle.y = 1; game.shuttle.z = 0; }
   game.running = true; game.paused = false;
-  hideScreens(); showHUD(true);
+  hideScreens(); showHUD(true); autoFull();
   banner(`TRAINING · ${D.name.toUpperCase()}`, D.desc.split('.')[0], 2.2);
   updateDrillBox(); updateHint();
 }
 function onMatchEnd(w) {
   const m = game.match, cfg = game.lastCfg;
+  if (game.mode === 'online') { netMatchEnd(w); return; }
   Sound.whistle(true);
   if (game.mode === 'demo') return;
   const humanWin = game.players[w].isHuman;
   const p0 = game.players[0];
-  banner('GAME, SET & MATCH', `${game.players[w].char.name} chiến thắng`, 2.6);
+  banner('GAME, SET & MATCH', `${game.players[w].name} chiến thắng`, 2.6);
   game.players[w].celebrate = 4; game.players[1 - w].dejected = 3;
   game.excite = 1; Sound.cheer(1.3);
   if (game.mode === 'local') { REC.localPlayed++; unlock('local'); }
@@ -1331,7 +1494,7 @@ function updateScoreboard(bumpIdx = -1) {
   for (let i = 0; i < 2; i++) {
     const p = game.players[i], row = $('#sbRow' + i);
     row.style.setProperty('--c', p.char.color);
-    row.querySelector('.sb-name').innerHTML = `${esc(p.char.name)}<small>${esc(p.tag)}</small>`;
+    row.querySelector('.sb-name').innerHTML = `${esc(p.name)}<small>${esc(p.tag)}</small>`;
     row.querySelector('.sb-games').textContent = m.games[i];
     const pe = row.querySelector('.sb-pts'); pe.textContent = m.points[i];
     if (i === bumpIdx) { pe.classList.remove('bump'); void pe.offsetWidth; pe.classList.add('bump'); }
@@ -1368,7 +1531,7 @@ function updateHint() {
   const r = game.rally, h = $('#hintBar');
   if (!game.running || game.mode === 'demo' || !r) { h.innerHTML = ''; return; }
   const srv = game.players[r.server];
-  if (r.phase === 'serve' && srv && srv.isHuman) {
+  if (r.phase === 'serve' && srv && srv.isHuman && !srv.remote) {
     const t = touchActive ? 'Nút <kbd>NHẢY</kbd> phát cao · <kbd>BỎ NHỎ</kbd> phát ngắn'
       : game.mode === 'local' ? (srv.idx === 0 ? 'P1: <kbd>Space</kbd>/<kbd>F</kbd> phát cao · <kbd>H</kbd> phát ngắn' : 'P2: <kbd>Num0</kbd>/<kbd>Num1</kbd> phát cao · <kbd>Num3</kbd> phát ngắn')
       : '<kbd>Space</kbd> phát cầu cao · <kbd>L</kbd> phát ngắn · giữ <kbd>W</kbd>/<kbd>S</kbd> để chỉnh hướng';
@@ -1444,19 +1607,13 @@ function drawFloor(b) {
   const lp = b.createRadialGradient(c0.x, c0.y, 0, c0.x, c0.y, CAM.S * 9);
   lp.addColorStop(0, 'rgba(79,140,255,0.16)'); lp.addColorStop(0.6, 'rgba(120,80,255,0.06)'); lp.addColorStop(1, 'rgba(0,0,0,0)');
   b.fillStyle = lp; b.fillRect(0, 0, W, H); b.restore();
-  // back LED board
-  const bl = proj(-11, 0.95, 5.0), br = proj(11, 0, 5.0);
+  // slim barrier rail behind the court (no text, keeps the view clear)
+  const bl = proj(-11, 0.22, 5.0), br = proj(11, 0, 5.0);
   const bw = br.x - bl.x, bh = br.y - bl.y;
   b.fillStyle = '#060a1e'; b.fillRect(bl.x, bl.y, bw, bh);
   const lg = b.createLinearGradient(bl.x, 0, br.x, 0);
-  lg.addColorStop(0, 'rgba(79,209,255,0.35)'); lg.addColorStop(0.5, 'rgba(124,140,255,0.3)'); lg.addColorStop(1, 'rgba(255,156,245,0.35)');
-  b.fillStyle = lg; b.fillRect(bl.x, bl.y + bh * 0.08, bw, bh * 0.84);
-  b.save(); b.beginPath(); b.rect(bl.x, bl.y, bw, bh); b.clip();
-  b.font = `800 ${bh * 0.5}px Poppins, sans-serif`; b.textBaseline = 'middle'; b.fillStyle = '#ffffff';
-  const txt = 'KURO OPEN WINTER 2026   ✦   KURO BADMINTON ARENA   ✦   ';
-  const tw = b.measureText(txt).width; for (let x = bl.x - tw * 0.3; x < br.x; x += tw) b.fillText(txt, x, bl.y + bh * 0.52);
-  b.restore();
-  b.strokeStyle = 'rgba(255,255,255,0.35)'; b.lineWidth = 1; b.strokeRect(bl.x, bl.y, bw, bh);
+  lg.addColorStop(0, 'rgba(79,209,255,0.55)'); lg.addColorStop(0.5, 'rgba(124,140,255,0.45)'); lg.addColorStop(1, 'rgba(255,156,245,0.55)');
+  b.fillStyle = lg; b.fillRect(bl.x, bl.y, bw, Math.max(1, bh * 0.22));
   // mat
   b.fillStyle = '#0c2c4a'; poly(b, [[-7.9, 0, -4.0], [7.9, 0, -4.0], [7.9, 0, 3.9], [-7.9, 0, 3.9]]); b.fill();
   // court surface
@@ -1618,12 +1775,20 @@ function drawPlayer(c, p) {
   const wHead = W3(p, rootY, head), pH = P3(wHead), hr = 0.115 * pH.s * PSC;
   const neck = P3(W3(p, rootY, { fw: chest.fw + 0.03, up: chest.up + 0.1, sd: 0 }));
   c.strokeStyle = skinD; c.lineWidth = 0.07 * s; c.beginPath(); c.moveTo(neck.x, neck.y); c.lineTo(pH.x, pH.y + hr * 0.6); c.stroke();
+  const av = p.avatar;
+  if (av && av.complete && av.naturalWidth) {
+    const R = hr * 1.55, cy = pH.y - hr * 0.3;
+    c.fillStyle = 'rgba(3,7,22,0.9)'; c.beginPath(); c.arc(pH.x, cy, R + 2.5, 0, TAU); c.fill();
+    c.save(); c.beginPath(); c.arc(pH.x, cy, R, 0, TAU); c.clip(); c.drawImage(av, pH.x - R, cy - R, R * 2, R * 2); c.restore();
+    c.strokeStyle = jer; c.lineWidth = Math.max(1.5, R * 0.14); c.beginPath(); c.arc(pH.x, cy, R, 0, TAU); c.stroke();
+  } else {
   c.fillStyle = 'rgba(3,7,22,0.85)'; c.beginPath(); c.arc(pH.x, pH.y, hr + 1.2, 0, TAU); c.fill();
   c.fillStyle = skin; c.beginPath(); c.arc(pH.x, pH.y, hr, 0, TAU); c.fill();
   c.fillStyle = ch.hair; c.beginPath(); c.ellipse(pH.x - f * hr * 0.18, pH.y - hr * 0.28, hr * 1.02, hr * 0.78, 0, Math.PI * 0.95, Math.PI * 2.05); c.fill();
   c.beginPath(); c.arc(pH.x - f * hr * 0.45, pH.y - hr * 0.05, hr * 0.62, 0, TAU); c.fill();
   c.strokeStyle = jer; c.lineWidth = Math.max(1.2, hr * 0.28); c.beginPath(); c.arc(pH.x, pH.y, hr * 0.98, f > 0 ? Math.PI * 1.05 : -Math.PI * 0.05, f > 0 ? Math.PI * 2.0 : Math.PI * 0.95, f < 0); c.stroke();
   c.fillStyle = '#0b1020'; c.beginPath(); c.arc(pH.x + f * hr * 0.55, pH.y + hr * 0.02, Math.max(0.8, hr * 0.12), 0, TAU); c.fill();
+  }
   // near arm + racket
   const behind = rd[0] * f < -0.2 && rd[1] < 0.3;
   if (behind) drawRacket(c, wHand, rd, ch);
@@ -1658,7 +1823,7 @@ function drawPortrait(cv, ch) {
   g.addColorStop(0, rgba(ch.color, 0.35)); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
   const saved = { ...CAM };
   Object.assign(CAM, { cx: w * 0.4, gy: h * 0.975, S: h / 2.42, ps: 0 });
-  const fake = new Player(0, ch, 0); fake.x = 0; fake.z = 0; fake.runPhase = 0; fake.anim = 0;
+  const fake = new Player(0, ch, 0); fake.x = 0; fake.z = 0; fake.runPhase = 0; fake.anim = 0; setAvatar(fake, '');
   const pr = proj(0, 0, 0); c.fillStyle = 'rgba(0,0,0,0.35)'; c.beginPath(); c.ellipse(pr.x, pr.y, 0.4 * pr.s, 0.1 * pr.s, 0, 0, TAU); c.fill();
   drawPlayer(c, fake);
   Object.assign(CAM, saved);
@@ -1756,7 +1921,7 @@ function drawGroundFx(c) {
   const sh = game.shuttle, r = game.rally;
   if (ST.hint && sh && sh.inFlight && r && r.phase === 'rally' && !r.netFault) {
     const tgt = game.players[1 - r.lastHitter];
-    if (tgt && tgt.isHuman && sideOfX(sh.landX) === tgt.side) {
+    if (tgt && tgt.isHuman && !tgt.remote && sideOfX(sh.landX) === tgt.side) {
       const q = proj(sh.landX, 0, sh.landZ), pr = 0.22 + 0.05 * Math.sin(t * 10);
       c.strokeStyle = 'rgba(79,209,255,0.75)'; c.lineWidth = 2; c.beginPath(); c.ellipse(q.x, q.y, pr * q.s, pr * 0.36 * q.s, 0, 0, TAU); c.stroke();
       c.strokeStyle = 'rgba(79,209,255,0.3)'; c.beginPath(); c.ellipse(q.x, q.y, pr * 1.8 * q.s, pr * 0.65 * q.s, 0, 0, TAU); c.stroke();
@@ -1797,10 +1962,10 @@ function drawPopups(c) {
     c.fillStyle = pu.col; c.fillText(pu.text, q.x, q.y); c.globalAlpha = 1;
   }
   // player tags
-  if (game.mode === 'local') {
+  {
     for (const p of game.players) {
-      if (!p.tag) continue; const q = proj(p.x, 2.42 + p.y, p.z);
-      c.font = `800 ${Math.max(10, 0.2 * q.s)}px Poppins, sans-serif`; c.fillStyle = rgba(p.char.color, 0.95); c.fillText(p.tag, q.x, q.y);
+      if (!p.headTag) continue; const q = proj(p.x, (p.avatar ? 2.85 : 2.42) + p.y, p.z);
+      c.font = `800 ${Math.max(10, 0.2 * q.s)}px Poppins, sans-serif`; c.fillStyle = rgba(p.char.color, 0.95); c.fillText(p.headTag, q.x, q.y);
     }
   }
 }
@@ -1814,12 +1979,6 @@ function drawArenaFx(c) {
       const q = proj(s.x + sw, s.y, s.z);
       c.fillStyle = rgba(s.c, clamp(a, 0, 1)); c.beginPath(); c.arc(q.x, q.y, Math.max(1.2, 0.05 * q.s), 0, TAU); c.fill();
     }
-    // LED board sweep
-    const bl = proj(-11, 0.95, 5.0), br = proj(11, 0, 5.0), bw = br.x - bl.x, bh = br.y - bl.y;
-    const sx = bl.x + ((t * 0.25) % 1) * bw * 1.4 - bw * 0.2;
-    const g = c.createLinearGradient(sx - bw * 0.1, 0, sx + bw * 0.1, 0);
-    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,0.22)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-    c.fillStyle = g; c.fillRect(Math.max(bl.x, sx - bw * 0.1), bl.y, Math.min(bw * 0.2, br.x - (sx - bw * 0.1)), bh);
     c.restore();
   }
   // snow (winter edition)
@@ -1892,8 +2051,8 @@ function render() {
   c.restore();
   if (game.running && game.mode !== 'demo') {
     drawOffscreen(c);
-    const hum = game.players.filter(p => p.isHuman);
-    if (hum.length === 1) drawTimingBar(c, hum[0], W / 2, touchActive ? H - 200 : H - 34);
+    const hum = game.players.filter(p => p.isHuman && !p.remote);
+    if (hum.length === 1) { if (!touchActive) drawTimingBar(c, hum[0], W / 2, H - 34); }   // phones: no bar over the court (PERFECT/GOOD still pops above the player)
     else if (hum.length === 2) { drawTimingBar(c, hum[0], W * 0.27, H - 34); drawTimingBar(c, hum[1], W * 0.73, H - 34); }
   }
   if (game.timeScale < 0.9) {
@@ -1909,14 +2068,15 @@ function fixedUpdate(dt) {
   const r = game.rally, sh = game.shuttle; if (!r) return;
   r.t += dt;
   for (const p of game.players) {
-    if (p.isHuman) readHumanInput(p);
+    if (p.remote) { p.input.mx = MP.rin.mx; p.input.mz = MP.rin.mz; }
+    else if (p.isHuman) readHumanInput(p);
     else if (p.ai) p.ai.update();
     p.frozen = r.phase === 'serve' || r.phase === 'intro' || r.phase === 'over' || r.phase === 'gameEnd';
     if (game.drill && p.char === COACH) p.frozen = false;
     p.update(dt);
   }
   switch (r.phase) {
-    case 'intro': if (r.t > 2.0) { r.phase = 'serve'; r.t = 0; Sound.whistle(true); const s = game.players[r.server]; if (s.ai) s.ai.serveAt = game.time + rand(0.8, 1.3); updateHint(); updateScoreboard(); } holdShuttleAtServer(); break;
+    case 'intro': if (r.t > 2.6) { r.phase = 'serve'; r.t = 0; Sound.whistle(true); const s = game.players[r.server]; if (s.ai) s.ai.serveAt = game.time + rand(0.8, 1.3); updateHint(); updateScoreboard(); } holdShuttleAtServer(); break;
     case 'serve': holdShuttleAtServer(); break;
     case 'rally': if (sh.inFlight) stepShuttle(dt); break;
     case 'dead': if (!game.drill && r.t > 1.9) afterPoint(); break;
@@ -1924,7 +2084,9 @@ function fixedUpdate(dt) {
   }
   if (r.phase === 'rally') { tryHits(); for (const p of game.players) updateIdeal(p); }
   if (game.drill) updateDrill();
-  // particles
+  updateParticles(dt);
+}
+function updateParticles(dt) {
   for (const pt of game.particles) {
     pt.t += dt;
     if (pt.type === 'spark') { pt.vy -= 9 * dt; }
@@ -1956,10 +2118,15 @@ function frame(now) {
   game.real += rdt;
   let gdt = 0;
   if (game.running && !game.paused) {
-    gdt = rdt * GAME_SPEED * game.timeScale; acc += gdt;
-    let n = 0; while (acc >= DT && n < 14) { fixedUpdate(DT); acc -= DT; n++; }
-    if (n >= 14) acc = 0;
+    gdt = rdt * GAME_SPEED * game.timeScale;
+    if (MP.role === 'guest' && game.mode === 'online') netGuestUpdate(gdt);
+    else {
+      acc += gdt;
+      let n = 0; while (acc >= DT && n < 14) { fixedUpdate(DT); acc -= DT; n++; }
+      if (n >= 14) acc = 0;
+    }
   }
+  if (MP.role) netTick();
   visualUpdate(game.paused ? 0 : rdt, gdt);
   render();
   if (++hudTick % 4 === 0) updateStaminaBars();
@@ -1985,8 +2152,17 @@ function updateTouchVisibility() {
   const on = touchActive && game.running && game.mode !== 'demo' && game.mode !== 'local' && !game.paused;
   $('#touch').classList.toggle('on', on);
 }
-window.addEventListener('touchstart', () => { if (!touchActive) { touchActive = true; updateTouchVisibility(); updateHint(); } }, { passive: true });
-if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) touchActive = true;
+window.addEventListener('touchstart', () => { if (!touchActive) { touchActive = true; document.body.classList.add('touchui'); updateTouchVisibility(); updateHint(); } }, { passive: true });
+if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) { touchActive = true; document.body.classList.add('touchui'); }
+// On phones go fullscreen when a match starts (called from the button tap) so browser bars do not cover the court
+function autoFull() {
+  const d = document;
+  if (!touchActive || d.fullscreenElement || d.webkitFullscreenElement) return;
+  const el = d.documentElement, rq = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!rq) return;
+  try { const pr = rq.call(el); if (pr && pr.catch) pr.catch(() => {}); } catch (e) { return; }
+  try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (e) { /* unsupported */ }
+}
 (() => {
   const zone = $('#stickZone'), stick = $('#stick'), knob = $('#knob'); let pid = null, ox = 0, oy = 0;
   const R = 52;
@@ -2005,26 +2181,29 @@ if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) touchAc
   const end = e => { if (e.pointerId !== pid) return; pid = null; touchIn.active = false; touchIn.x = touchIn.y = 0; knob.style.transform = ''; };
   zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
   $$('#touch .tb').forEach(b => {
-    b.addEventListener('pointerdown', e => { e.preventDefault(); b.classList.add('down'); Sound.resume(); playerAction(game.players[0], b.dataset.act); });
+    b.addEventListener('pointerdown', e => { e.preventDefault(); b.classList.add('down'); Sound.resume(); playerAction(game.players.find(q => q.touch) || game.players[0], b.dataset.act); });
     const up = () => b.classList.remove('down'); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up);
   });
 })();
 
 // ---------- Screens / UI ----------
-const SCREENS = ['scrMenu', 'scrSetup', 'scrTour', 'scrTrain', 'scrSettings', 'scrHelp', 'scrRecords', 'scrPause', 'scrResult'];
+const SCREENS = ['scrMenu', 'scrOnline', 'scrSetup', 'scrTour', 'scrTrain', 'scrSettings', 'scrHelp', 'scrRecords', 'scrPause', 'scrResult'];
 let backTo = 'scrMenu';
 function isScreenOpen(id) { return $('#' + id).classList.contains('show'); }
 function showScreen(id) { SCREENS.forEach(s => $('#' + s).classList.toggle('show', s === id)); updateTouchVisibility(); }
 function hideScreens() { SCREENS.forEach(s => $('#' + s).classList.remove('show')); updateTouchVisibility(); }
 function goMenu() {
-  game.paused = false; showHUD(false); $('#hintBar').innerHTML = ''; $('#banner').classList.remove('show');
-  startDemo(); showScreen('scrMenu');
+  game.paused = false; showHUD(false); $('#hintBar').innerHTML = ''; $('#banner').classList.remove('show'); $('#vs').classList.remove('show');
+  if (MP.role) netClose(true);
+  startDemo(); showScreen('scrMenu'); Sound.music('menu');
 }
-function togglePause(force) {
+function togglePause(force, fromNet) {
   if (!game.running || game.mode === 'demo') return;
   const p = force !== undefined ? force : !game.paused;
   game.paused = p;
-  if (p) { $('#pauseSub').textContent = game.mode === 'training' ? 'Training đang tạm dừng' : 'Nhấn Esc để tiếp tục'; showScreen('scrPause'); }
+  if (game.mode === 'online' && !fromNet) MP.send({ t: 'pause', on: p });
+  $('#pRestart').style.display = game.mode === 'online' ? 'none' : '';
+  if (p) { $('#pauseSub').textContent = game.mode === 'training' ? 'Training đang tạm dừng' : game.mode === 'online' ? 'Trận online đang tạm dừng (cả hai máy)' : 'Nhấn Esc để tiếp tục'; showScreen('scrPause'); }
   else hideScreens();
   keys.clear(); updateTouchVisibility();
 }
@@ -2053,6 +2232,7 @@ function renderSetup() {
   const s = setup, local = s.mode === 'local', el = $('#setupPanel');
   el.innerHTML = `<h2>${local ? '2 <span>PLAYERS</span>' : 'QUICK <span>MATCH</span>'}</h2>
   <p class="sub">${local ? 'Hai người chơi trên cùng một bàn phím – P1 bên trái, P2 bên phải.' : 'Chọn tay vợt, đối thủ AI và thể thức trận đấu.'}</p>
+  <div class="profs">${profHTML(1, local ? 'Hồ sơ P1' : 'Hồ sơ của bạn')}${local ? profHTML(2, 'Hồ sơ P2') : ''}</div>
   <h4>${local ? 'Người chơi 1 (trái)' : 'Tay vợt của bạn'}</h4><div class="cgrid" id="g1">${CHARS.map(c => charCard(c, c.id === s.p1, c.id === s.p1 ? 'P1' : '')).join('')}</div>
   <h4>${local ? 'Người chơi 2 (phải)' : 'Đối thủ'}</h4><div class="cgrid" id="g2">${local ? '' : `<button class="ccard${s.p2 === 'random' ? ' sel' : ''}" data-id="random"><div class="crand">?</div><b>Ngẫu nhiên</b><small>Bốc thăm đối thủ</small></button>`}
     ${CHARS.map(c => charCard(c, c.id === s.p2, c.id === s.p2 ? (local ? 'P2' : 'CPU') : '', c.id === s.p1)).join('')}</div>
@@ -2065,7 +2245,7 @@ function renderSetup() {
     <div class="kbox"><b style="color:var(--primary)">P1 – bên trái</b><p>Di chuyển <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></p><p>Đánh / Smash / Bỏ nhỏ / Phông <span><kbd>F</kbd><kbd>G</kbd><kbd>H</kbd><kbd>T</kbd></span></p><p>Nhảy / Phát cầu <kbd>Space</kbd></p></div>
     <div class="kbox"><b style="color:var(--accent)">P2 – bên phải</b><p>Di chuyển <span><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span></p><p>Đánh / Smash / Bỏ nhỏ / Phông <span><kbd>Num1</kbd><kbd>Num2</kbd><kbd>Num3</kbd><kbd>Num5</kbd></span></p><p>Không có numpad <span><kbd>,</kbd><kbd>.</kbd><kbd>/</kbd><kbd>;</kbd></span></p><p>Nhảy / Phát cầu <span><kbd>Num0</kbd> / <kbd>Enter</kbd></span></p></div></div>` : ''}
   <div class="actions"><button class="btn ghost" data-back>← Quay lại</button><button class="btn primary" id="setupGo">▶ Bắt đầu trận đấu</button></div>`;
-  paintPortraits(el);
+  paintPortraits(el); bindProf(el);
   el.querySelector('#g1').addEventListener('click', e => { const b = e.target.closest('.ccard'); if (!b) return; Sound.ui(); s.p1 = b.dataset.id; if (s.p2 === s.p1) s.p2 = local ? CHARS.find(c => c.id !== s.p1).id : 'random'; renderSetup(); });
   el.querySelector('#g2').addEventListener('click', e => { const b = e.target.closest('.ccard'); if (!b) return; Sound.ui(); s.p2 = b.dataset.id; renderSetup(); });
   bindPills(el, (k, v) => { s[k] = k === 'diff' ? v : +v; });
@@ -2144,8 +2324,11 @@ function openSettings(from) {
   const el = $('#settingsPanel');
   const tg = (k, label, sub) => `<div class="srow"><span>${label}<small>${sub}</small></span><button class="tgl${ST[k] ? ' on' : ''}" data-t="${k}" aria-label="${label}"></button></div>`;
   el.innerHTML = `<h2>SETTINGS</h2><p class="sub">Cài đặt được lưu tự động trên trình duyệt.</p>
+    ${profHTML(1, 'Hồ sơ người chơi')}
     ${tg('sound', 'Âm thanh', 'Tiếng đánh cầu, còi, khán giả')}
     <div class="srow"><span>Âm lượng<small>Tổng âm lượng game</small></span><input type="range" min="0" max="1" step="0.05" value="${ST.volume}" id="vol"></div>
+    ${tg('music', 'Nhạc nền', 'Nhạc điện tử ở menu và trong trận')}
+    <div class="srow"><span>Âm lượng nhạc<small>Nhạc nền</small></span><input type="range" min="0" max="1" step="0.05" value="${ST.musicVol}" id="mvol"></div>
     ${tg('crowd', 'Khán giả', 'Tiếng cổ vũ & không khí nhà thi đấu')}
     ${tg('timing', 'Thanh thời điểm', 'Hiển thị Perfect / Good / Late')}
     ${tg('hint', 'Điểm rơi dự đoán', 'Vòng tròn gợi ý điểm cầu rơi')}
@@ -2155,9 +2338,11 @@ function openSettings(from) {
     <div class="srow"><span>Dữ liệu<small>Xoá kỷ lục, thành tích & giải đấu</small></span><button class="btn danger" id="resetRec" style="padding:7px 14px;font-size:.78rem">Xoá dữ liệu</button></div>
     <div class="actions"><button class="btn primary" data-back>✓ Xong</button></div>`;
   el.querySelectorAll('.tgl').forEach(b => b.addEventListener('click', () => {
-    const k = b.dataset.t; ST[k] = !ST[k]; b.classList.toggle('on', ST[k]); persist(); Sound.applyVolume(); Sound.ui(); syncSoundBtn();
+    const k = b.dataset.t; ST[k] = !ST[k]; b.classList.toggle('on', ST[k]); persist(); Sound.resume(); Sound.applyVolume(); Sound.ui(); syncSoundBtn();
   }));
   el.querySelector('#vol').addEventListener('input', e => { ST.volume = +e.target.value; Sound.applyVolume(); persist(); });
+  el.querySelector('#mvol').addEventListener('input', e => { ST.musicVol = +e.target.value; Sound.applyVolume(); persist(); });
+  bindProf(el);
   bindPills(el, (k, v) => { ST[k] = v; persist(); resize(); });
   el.querySelector('#resetRec').addEventListener('click', () => {
     if (!confirm('Xoá toàn bộ kỷ lục, thành tích và tiến trình giải đấu?')) return;
@@ -2199,7 +2384,7 @@ function openRecords() {
   el.innerHTML = `<h2>THÀNH <span>TÍCH</span></h2><p class="sub">Kỷ lục cá nhân được lưu trên thiết bị này.</p>
     <div class="stats">${stat(R.played, 'Trận đã đấu')}${stat(R.wins, 'Chiến thắng')}${stat(rate + '%', 'Tỉ lệ thắng')}${stat(R.titles, 'Cúp vô địch')}
     ${stat(R.bestRally, 'Rally dài nhất')}${stat(R.smashes, 'Tổng smash')}${stat(R.smashWinners, 'Smash ghi điểm')}${stat(R.maxSmash ? R.maxSmash + ' km/h' : '–', 'Smash nhanh nhất')}
-    ${stat(R.perfects, 'Cú Perfect')}${stat(R.localPlayed, 'Trận 2 người')}</div>
+    ${stat(R.perfects, 'Cú Perfect')}${stat(R.localPlayed, 'Trận 2 người')}${stat(R.onlinePlayed, 'Trận online')}${stat(R.onlineWins, 'Thắng online')}</div>
     <h4>Training</h4><div class="stats">${Object.entries(DRILLS).map(([k, d]) => stat(R.training[k] || 0, d.name)).join('')}</div>
     <h4>Huy hiệu (${Object.keys(R.ach).length}/${ACH.length})</h4>
     <div class="achs">${ACH.map(a => `<div class="ach${R.ach[a.id] ? ' on' : ''}"><span class="ai">${R.ach[a.id] ? a.i : '🔒'}</span><span><b>${a.name}</b><small>${a.desc}</small></span></div>`).join('')}</div>
@@ -2210,9 +2395,9 @@ function openRecords() {
 // --- Result ---
 function showResult(w) {
   const m = game.match, cfg = game.lastCfg, el = $('#resultPanel'); if (!m) return;
-  const p = game.players, local = game.mode === 'local';
-  const youWin = w === 0;
-  const title = local ? `${p[w].char.name} THẮNG!` : youWin ? 'CHIẾN THẮNG!' : 'THẤT BẠI';
+  const p = game.players, local = game.mode === 'local', online = game.mode === 'online';
+  const youWin = w === (game.meIdx || 0);
+  const title = local ? `${p[w].name} THẮNG!` : youWin ? 'CHIẾN THẮNG!' : 'THẤT BẠI';
   const S = m.stats, row = (l, a, b, hi = true) => `<tr><td class="${hi && a > b ? 'w' : ''}">${a}</td><td>${l}</td><td class="${hi && b > a ? 'w' : ''}">${b}</td></tr>`;
   const T = REC.tour, tour = game.mode === 'tour';
   let extra = '', btns = '';
@@ -2221,9 +2406,12 @@ function showResult(w) {
     else if (youWin) extra = `<p style="text-align:center;color:var(--lime);font-weight:700">Đi tiếp vào ${TOUR_ROUNDS[T.round]}!</p>`;
     else extra = `<p style="text-align:center;color:#fecaca;font-weight:700">Dừng bước tại ${TOUR_ROUNDS[T.round]} – thử lại nhé!</p>`;
     btns = `<button class="btn ghost" data-r="menu">Menu</button><button class="btn primary" data-r="tour">${T.done ? '🏆 Xem giải đấu' : youWin ? '▶ Vòng tiếp theo' : '↻ Thử lại'}</button>`;
+  } else if (online) {
+    btns = `<button class="btn ghost" data-r="menu">Menu</button><button class="btn primary" data-r="rematch" id="reBtn"${MP.open ? '' : ' disabled'}>↻ Tái đấu</button>`;
+    extra = `<p id="reStat">${MP.open ? (MP.oppRe ? 'Đối thủ muốn tái đấu!' : '') : 'Đối thủ đã rời phòng'}</p>`;
   } else btns = `<button class="btn ghost" data-r="menu">Menu</button><button class="btn primary" data-r="again">↻ Đấu lại</button>`;
   el.innerHTML = `<div class="res-title${!local && !youWin ? ' lose' : ''}">${esc(title)}</div>
-    <div class="res-score"><span class="nm" style="color:${p[0].char.color}">${esc(p[0].char.name)}</span><span class="sc">${m.bestOf > 1 ? m.games[0] + ' – ' + m.games[1] : (m.gameScores[0] || [0, 0]).join(' – ')}</span><span class="nm" style="color:${p[1].char.color}">${esc(p[1].char.name)}</span></div>
+    <div class="res-score"><span class="nm" style="color:${p[0].char.color}">${esc(p[0].name)}</span><span class="sc">${m.bestOf > 1 ? m.games[0] + ' – ' + m.games[1] : (m.gameScores[0] || [0, 0]).join(' – ')}</span><span class="nm" style="color:${p[1].char.color}">${esc(p[1].name)}</span></div>
     <div class="res-games">${m.bestOf > 1 ? m.gameScores.map(g => g.join('–')).join(' · ') + ' · ' : ''}${esc(m.label)}</div>${extra}
     <table class="st">${row('Điểm', S[0].points, S[1].points)}${row('Cú ghi điểm', S[0].winners, S[1].winners)}${row('Smash', S[0].smashes, S[1].smashes)}
     ${row('Smash ghi điểm', S[0].smashWinners, S[1].smashWinners)}${row('Perfect', S[0].perfects, S[1].perfects)}${row('Lỗi (out/lưới)', S[0].errors, S[1].errors, false)}
@@ -2233,6 +2421,7 @@ function showResult(w) {
     Sound.ui(); const a = b.dataset.r;
     if (a === 'menu') goMenu();
     else if (a === 'again') startMatch(cfg);
+    else if (a === 'rematch') netRequestRematch();
     else if (a === 'tour') { goMenu(); openTour(); }
   }));
   showScreen('scrResult'); void cfg;
@@ -2276,21 +2465,490 @@ $$('#scrMenu [data-go]').forEach(b => b.addEventListener('click', () => {
   const g = b.dataset.go;
   if (g === 'play') openSetup('quick'); else if (g === 'local') openSetup('local'); else if (g === 'tour') openTour();
   else if (g === 'train') openTrain(); else if (g === 'settings') openSettings('scrMenu'); else if (g === 'help') openHelp(null, 'scrMenu');
-  else if (g === 'records') openRecords();
+  else if (g === 'records') openRecords(); else if (g === 'online') openOnline('host');
 }));
 document.addEventListener('pointerdown', () => Sound.resume(), { passive: true });
-document.addEventListener('visibilitychange', () => { if (document.hidden && game.running && game.mode !== 'demo' && !game.paused && !isScreenOpen('scrResult')) togglePause(true); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && game.running && game.mode !== 'demo' && game.mode !== 'online' && !game.paused && !isScreenOpen('scrResult')) togglePause(true); });
+
+// ---------- Player profile: nickname + face photo ----------
+function myName(ch) { return (ST.nick || '').trim() || ch.name; }
+const avCache = {};
+const AV_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+// Faces of the five Kuro players, cropped from the tournament photos in img/ (same files as index.html)
+const FACE_SRC = {
+  an: ['img/z7238788029070_fbe3bf347e7e5570e3deb86f3b43c6df.jpg', 0.455, 0.495, 0.15],
+  duc: ['img/z7238788029590_18135496fc86f324c7b9b2d03f87463f.jpg', 0.40, 0.44, 0.7],
+  kien: ['img/z7238788308541_6354bc98eb00357f875164b179409902.jpg', 0.52, 0.235, 0.74],
+  hoan: ['img/z7238788028411_90e318ef2c22b07d5e6b842fadaec364.jpg', 0.525, 0.35, 0.6],
+  quang: ['img/z7238788028452_047008e38afb300c7ed524fb352bc698.jpg', 0.28, 0.40, 0.6],
+};
+const charFace = {};
+function loadCharFaces() {
+  let left = Object.keys(FACE_SRC).length;
+  const done = () => { if (--left > 0) return; for (const p of game.players) if (!p.avatarUrl) setAvatar(p, ''); paintPortraits(document); };
+  for (const [id, [src, fx, fy, fs]] of Object.entries(FACE_SRC)) {
+    const im = new Image();
+    im.onload = () => {
+      try {
+        const W = im.naturalWidth, H = im.naturalHeight, sz = fs * W, n = 160, cv = document.createElement('canvas'); cv.width = cv.height = n;
+        cv.getContext('2d').drawImage(im, fx * W - sz / 2, fy * H - sz / 2, sz, sz, 0, 0, n, n);
+        const url = cv.toDataURL('image/jpeg', 0.85), fi = new Image(); fi.onload = done; fi.onerror = done; fi.src = url; charFace[id] = { img: fi, url };
+      } catch (e) { done(); }   // e.g. opened from file:// (tainted canvas): keep the drawn heads
+    };
+    im.onerror = done;
+    im.src = src;
+  }
+}
+function setAvatar(p, url) {
+  p.avatarUrl = url && AV_RE.test(url) ? url : '';
+  if (!p.avatarUrl) { const f = charFace[p.char.id]; p.avatar = f ? f.img : null; return; }
+  if (!avCache[url]) { const im = new Image(); im.src = url; avCache[url] = im; }
+  p.avatar = avCache[url];
+}
+// Reads a picked photo, crops a centred square and shrinks it to a small JPEG (fits localStorage and the P2P link)
+function fileToAvatar(file) {
+  return new Promise((res, rej) => {
+    if (!file || !/^image\//.test(file.type)) { rej(new Error('type')); return; }
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const n = 160, sz = Math.min(im.naturalWidth, im.naturalHeight); if (!sz) { URL.revokeObjectURL(url); rej(new Error('size')); return; }
+      const cv = document.createElement('canvas'); cv.width = cv.height = n; const x = cv.getContext('2d');
+      x.fillStyle = '#0b1430'; x.fillRect(0, 0, n, n);
+      x.drawImage(im, (im.naturalWidth - sz) / 2, (im.naturalHeight - sz) * 0.35, sz, sz, 0, 0, n, n);
+      URL.revokeObjectURL(url); res(cv.toDataURL('image/jpeg', 0.82));
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('decode')); };
+    im.src = url;
+  });
+}
+function profHTML(n, title) {
+  const nk = n === 2 ? 'nick2' : 'nick', av = ST[n === 2 ? 'avatar2' : 'avatar'];
+  const has = av && AV_RE.test(av);
+  return `<div class="prof" data-prof="${n}" data-title="${esc(title)}"><h4>${esc(title)}</h4><div class="prow">
+    <label class="pav${has ? ' has' : ''}" title="Chọn ảnh khuôn mặt">${has ? `<img src="${av}" alt="">` : '<span>📷</span>'}<input type="file" accept="image/*" aria-label="Chọn ảnh khuôn mặt"></label>
+    <div class="pin"><input class="pnick" maxlength="14" placeholder="Tên hiển thị" value="${esc(ST[nk] || '')}" aria-label="Tên hiển thị">
+    <small>${has ? 'Ảnh mặt sẽ ghép lên nhân vật · <a href="#" class="prm">Xoá ảnh</a>' : 'Chạm vào khung tròn để chọn ảnh mặt (selfie)'}</small></div></div></div>`;
+}
+function bindProf(root, onChange) {
+  root.querySelectorAll('.prof').forEach(b => {
+    const n = +b.dataset.prof, nk = n === 2 ? 'nick2' : 'nick', ak = n === 2 ? 'avatar2' : 'avatar';
+    const redraw = () => {
+      const t = document.createElement('div'); t.innerHTML = profHTML(n, b.dataset.title);
+      const nb = t.firstElementChild; b.replaceWith(nb); bindProf({ querySelectorAll: () => [nb] }, onChange);
+      if (onChange) onChange();
+    };
+    b.querySelector('.pnick').addEventListener('input', e => { ST[nk] = e.target.value.slice(0, 14); persist(); if (onChange) onChange(); });
+    b.querySelector('input[type=file]').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      fileToAvatar(f).then(u => { ST[ak] = u; persist(); Sound.ui(); redraw(); }).catch(() => alert('Không đọc được ảnh này. Hãy chọn ảnh JPG/PNG khác.'));
+    });
+    const rm = b.querySelector('.prm'); if (rm) rm.addEventListener('click', e => { e.preventDefault(); ST[ak] = ''; persist(); redraw(); });
+  });
+}
+function faceHTML(av, ch) {
+  if (!(av && AV_RE.test(av)) && charFace[ch.id]) av = charFace[ch.id].url;
+  return `<span class="vs-face" style="--c:${ch.color}">${av && AV_RE.test(av) ? `<img src="${av}" alt="">` : `<canvas class="cport" data-char="${ch.id}" width="160" height="190"></canvas>`}</span>`;
+}
+
+// ---------- VS splash at match start ----------
+let vsTimer = 0;
+function showVS(label) {
+  const el = $('#vs'), P = game.players;
+  const side = (p, cls) => `<div class="vs-p ${cls}">${faceHTML(p.avatarUrl, p.char)}<b style="color:${p.char.color}">${esc(p.name)}</b><small>${esc(p.tag || p.char.style)}</small></div>`;
+  el.innerHTML = `${side(P[0], 'l')}<div class="vs-c"><b>VS</b><small>${esc(label || '')}</small></div>${side(P[1], 'r')}`;
+  paintPortraits(el);
+  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  clearTimeout(vsTimer); vsTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+// ---------- Online challenge: shareable link, 2 devices, P2P via PeerJS (WebRTC) ----------
+// The host simulates the match; the guest sends its stick/buttons and draws the host's snapshots.
+const PEER_PREFIX = 'kuroba-arena-';
+const PEER_OPTS = { debug: 0, config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: 'stun:global.stun.twilio.com:3478' }] } };
+let peerLib = null;
+function loadPeerJS() {
+  if (window.Peer) return Promise.resolve();
+  if (peerLib) return peerLib;
+  const urls = ['https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js', 'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js'];
+  const one = u => new Promise((res, rej) => {
+    const sc = document.createElement('script'); sc.src = u; sc.async = true; sc.crossOrigin = 'anonymous';
+    sc.onload = () => window.Peer ? res() : rej(new Error('peer')); sc.onerror = () => { sc.remove(); rej(new Error('load')); };
+    document.head.appendChild(sc);
+  });
+  peerLib = one(urls[0]).catch(() => one(urls[1])).catch(e => { peerLib = null; throw e; });
+  return peerLib;
+}
+const genCode = () => { const a = 'abcdefghjkmnpqrstuvwxyz23456789'; let c = ''; for (let i = 0; i < 6; i++) c += a[Math.floor(Math.random() * a.length)]; return c; };
+const shareLink = code => location.origin + location.pathname + '?room=' + code;
+const r3 = v => Math.round(v * 1000) / 1000;
+const OL = { role: 'host', code: '', status: 'idle', err: '', link: '', char: 'an', points: 11, games: 1 };
+
+function sanitizeProfile(d) {
+  const ch = charById(d && d.char);
+  return { name: String((d && d.name) || '').replace(/[\u0000-\u001f]/g, '').slice(0, 14).trim() || ch.name,
+    avatar: d && typeof d.avatar === 'string' && d.avatar.length < 120000 && AV_RE.test(d.avatar) ? d.avatar : '', char: ch.id };
+}
+function myProfile() { return { name: myName(charById(OL.char)), avatar: AV_RE.test(ST.avatar || '') ? ST.avatar : '', char: OL.char }; }
+let profT = 0;
+function netSendProfile() {
+  clearTimeout(profT);
+  profT = setTimeout(() => {
+    if (!MP.open) return;
+    if (MP.role === 'host') MP.send({ t: 'lobby', ...myProfile(), points: OL.points, games: OL.games });
+    else MP.send({ t: 'hello', ...myProfile() });
+  }, 200);
+}
+function netPeerErrorText(err) {
+  const t = err && err.type;
+  if (t === 'peer-unavailable') return 'Không tìm thấy phòng – link đã hết hạn hoặc chủ phòng đã thoát trang.';
+  if (t === 'browser-incompatible') return 'Trình duyệt này không hỗ trợ kết nối trực tiếp (WebRTC).';
+  if (t === 'timeout') return 'Không thể kết nối trực tiếp hai máy (mạng chặn P2P). Thử Wi-Fi khác, tắt VPN hoặc dùng 4G.';
+  if (t === 'full') return 'Phòng này đã đủ 2 người.';
+  if (t === 'lib') return 'Không tải được thư viện kết nối. Kiểm tra mạng rồi thử lại.';
+  return 'Không kết nối được máy chủ trung gian. Kiểm tra mạng rồi thử lại.';
+}
+function netFail(err) {
+  if (game.mode === 'online' && game.running) { netLost('Mất kết nối với đối thủ'); return; }
+  netClose(false);
+  OL.status = 'error'; OL.err = netPeerErrorText(err); onlineRender();
+}
+function netBind(conn) {
+  MP.conn = conn;
+  conn.on('open', () => {
+    if (MP.conn !== conn) return;
+    MP.open = true; MP.lastRecv = performance.now(); MP.pingT = 0;
+    if (MP.role === 'guest') { OL.status = 'connected'; netSendProfile(); }
+    onlineRender();
+  });
+  conn.on('data', d => { if (MP.conn === conn) netOnData(d); });
+  conn.on('close', () => { if (MP.conn === conn) netLost('Đối thủ đã ngắt kết nối'); });
+  conn.on('error', () => { if (MP.conn === conn) netLost('Lỗi kết nối'); });
+}
+function netHost() {
+  netClose(false);
+  OL.status = 'loading'; OL.err = ''; onlineRender();
+  loadPeerJS().then(() => {
+    const open = attempt => {
+      const code = genCode(), peer = new window.Peer(PEER_PREFIX + code, PEER_OPTS);
+      MP.peer = peer; MP.role = 'host'; MP.code = code; MP.closing = false;
+      peer.on('open', () => { if (MP.peer !== peer) return; OL.status = 'waiting'; OL.link = shareLink(code); onlineRender(); });
+      peer.on('connection', conn => {
+        if (MP.peer !== peer) return;
+        if (MP.conn && MP.open) { conn.on('open', () => { try { conn.send({ t: 'full' }); } catch (e) { /* ignore */ } setTimeout(() => conn.close(), 400); }); return; }
+        netBind(conn);
+      });
+      peer.on('error', err => {
+        if (MP.peer !== peer) return;
+        if (err && err.type === 'unavailable-id' && attempt < 3) { try { peer.destroy(); } catch (e) { /* ignore */ } open(attempt + 1); return; }
+        if (err && err.type === 'peer-unavailable') return;
+        netFail(err);
+      });
+      peer.on('disconnected', () => { if (MP.peer === peer && !MP.closing) { try { peer.reconnect(); } catch (e) { /* ignore */ } } });
+    };
+    open(0);
+  }).catch(() => netFail({ type: 'lib' }));
+}
+function netJoin(code) {
+  netClose(false);
+  OL.status = 'loading'; OL.err = ''; onlineRender();
+  loadPeerJS().then(() => {
+    const peer = new window.Peer(PEER_OPTS);
+    MP.peer = peer; MP.role = 'guest'; MP.code = code; MP.closing = false;
+    peer.on('open', () => {
+      if (MP.peer !== peer) return;
+      netBind(peer.connect(PEER_PREFIX + code, { reliable: true, serialization: 'json' }));
+      setTimeout(() => { if (MP.peer === peer && !MP.open) netFail({ type: 'timeout' }); }, 16000);
+    });
+    peer.on('error', err => { if (MP.peer === peer) netFail(err); });
+  }).catch(() => netFail({ type: 'lib' }));
+}
+function netClose(sayBye) {
+  if (sayBye) MP.send({ t: 'bye' });
+  MP.closing = true;
+  const c = MP.conn, pr = MP.peer;
+  MP.conn = null; MP.peer = null; MP.open = false; MP.role = null; MP.opp = null; MP.wantRe = MP.oppRe = false; MP.evq = []; MP.rin.mx = MP.rin.mz = 0;
+  setTimeout(() => { try { if (c) c.close(); } catch (e) { /* ignore */ } try { if (pr) pr.destroy(); } catch (e) { /* ignore */ } }, sayBye ? 250 : 0);
+  if (/[?&]room=/.test(location.search)) { try { history.replaceState(null, '', location.pathname); } catch (e) { /* ignore */ } }
+}
+function netLost(msg) {
+  const resultOpen = isScreenOpen('scrResult');
+  const inMatch = game.mode === 'online' && game.running && !resultOpen;
+  // A host still in the lobby keeps its room open for a new challenger
+  if (MP.role === 'host' && !inMatch && !resultOpen && MP.peer) {
+    const c = MP.conn; MP.conn = null; MP.open = false; MP.opp = null; try { if (c) c.close(); } catch (e) { /* ignore */ }
+    OL.status = 'waiting'; onlineRender(); return;
+  }
+  netClose(false);
+  if (resultOpen) { const s = $('#reStat'), b = $('#reBtn'); if (s) s.textContent = msg; if (b) b.disabled = true; return; }
+  if (inMatch) {
+    game.paused = true; hideScreens(); updateTouchVisibility();
+    banner('MẤT KẾT NỐI', msg, 3.2, true);
+    setTimeout(() => { if (game.mode === 'online') goMenu(); }, 3200);
+    return;
+  }
+  OL.status = 'error'; OL.err = msg; onlineRender();
+}
+function netOnData(d) {
+  MP.lastRecv = performance.now();
+  if (!d || typeof d !== 'object') return;
+  switch (d.t) {
+    case 'ping': MP.send({ t: 'pong', c: d.c }); break;
+    case 'pong': if (typeof d.c === 'number') { MP.rtt = clamp((performance.now() - d.c) / 1000, 0, 2); MP.lat = clamp(MP.rtt / 2, 0.01, 0.25); } break;
+    case 'hello': if (MP.role === 'host') { const fresh = !MP.opp; MP.opp = sanitizeProfile(d); if (fresh) { Sound.ui(); netSendProfile(); } onlineRender(); } break;
+    case 'lobby':
+      if (MP.role === 'guest') {
+        MP.opp = sanitizeProfile(d); OL.points = [7, 11, 21].includes(d.points) ? d.points : 11; OL.games = d.games === 3 ? 3 : 1; onlineRender();
+      } break;
+    case 'full': netFail({ type: 'full' }); break;
+    case 'start': if (MP.role === 'guest') netStartGuest(d); break;
+    case 's': if (MP.role === 'guest') netApplySnapshot(d); break;
+    case 'i': if (MP.role === 'host') { MP.rin.mx = clamp(+d.mx || 0, -1, 1); MP.rin.mz = clamp(+d.mz || 0, -1, 1); } break;
+    case 'a': if (MP.role === 'host') netRemoteAction(d.act, d.e); break;
+    case 'pause': if (game.mode === 'online' && game.running && !isScreenOpen('scrResult')) togglePause(!!d.on, true); break;
+    case 'end': if (MP.role === 'guest') netEndGuest(d); break;
+    case 'rematch': {
+      MP.oppRe = true;
+      const s = $('#reStat'); if (s && isScreenOpen('scrResult')) s.textContent = MP.wantRe ? 'Đang bắt đầu…' : 'Đối thủ muốn tái đấu! Bấm “Tái đấu” để chơi tiếp.';
+      netCheckRematch(); break;
+    }
+    case 'bye': netLost('Đối thủ đã rời phòng'); break;
+  }
+}
+// ---- match start ----
+function netCfg(info, role) {
+  const ch = info.p.map(x => charById(x.char));
+  return { mode: 'online', net: role, chars: ch, humans: [true, true], diff: DIFF.normal, target: info.points, bestOf: info.games,
+    label: `Online · ${info.points} điểm`, names: info.p.map((x, i) => x.name || ch[i].name), avatars: info.p.map(x => x.avatar || ''), server: info.server };
+}
+function netStartHost() {
+  if (MP.role !== 'host' || !MP.open || !MP.opp) return;
+  const info = { points: OL.points, games: OL.games, server: Math.random() < 0.5 ? 0 : 1, p: [myProfile(), MP.opp] };
+  MP.wantRe = MP.oppRe = false; MP.rin.mx = MP.rin.mz = 0; MP.evq = [];
+  MP.send({ t: 'start', ...info });
+  startMatch(netCfg(info, 'host'));
+}
+function netStartGuest(d) {
+  if (!Array.isArray(d.p) || d.p.length !== 2) return;
+  MP.wantRe = MP.oppRe = false; MP.sacc = 0;
+  const info = { points: [7, 11, 21].includes(d.points) ? d.points : 11, games: d.games === 3 ? 3 : 1, server: d.server ? 1 : 0, p: d.p.map(sanitizeProfile) };
+  startMatch(netCfg(info, 'guest'));
+}
+function netRequestRematch() {
+  if (!MP.open) return;
+  MP.wantRe = true; MP.send({ t: 'rematch' });
+  const b = $('#reBtn'), s = $('#reStat'); if (b) b.disabled = true; if (s) s.textContent = MP.oppRe ? 'Đang bắt đầu…' : 'Đang chờ đối thủ đồng ý tái đấu…';
+  netCheckRematch();
+}
+function netCheckRematch() { if (MP.role === 'host' && MP.wantRe && MP.oppRe) netStartHost(); }
+// ---- host side ----
+function netRemoteAction(act, e) {
+  if (!['hit', 'smash', 'drop', 'clear', 'jump'].includes(act)) return;
+  const p = game.players.find(q => q.remote); if (!p || game.mode !== 'online') return;
+  const had = p.swing; playerAction(p, act);
+  if (p.swing && p.swing !== had && !p.swing.hit) {
+    p.swing.remoteE = typeof e === 'number' && isFinite(e) ? clamp(e, -0.5, 0.5) : null;
+    p.swing.active += Math.min(0.3, MP.lat * 2 + 0.03);
+  }
+}
+function netSnapshot() {
+  const r = game.rally, m = game.match, sh = game.shuttle;
+  const ev = MP.evq; MP.evq = [];
+  return { t: 's', ph: r.phase, rt: r3(r.t), sv: r.server, lh: r.lastHitter, rc: r.count, nf: r.netFault ? 1 : 0, bs: r.boxSign,
+    pt: m.points, gm: m.games, gn: m.gameNo, ts: r3(game.timeScale), ex: r3(game.excite), nw: r3(game.netWob),
+    P: game.players.map(p => { const w = p.swing; return [r3(p.x), r3(p.y), r3(p.z), r3(p.vx), r3(p.vy), r3(p.vz), Math.round(p.stamina), r3(p.celebrate), r3(p.dejected), r3(p.lunge), r3(p.lungeF), r3(p.lungeS),
+      w ? [w.act, r3(w.t), w.hit ? 1 : 0, r3(w.post), w.form, w.contact ? [r3(w.contact.x), r3(w.contact.y), r3(w.contact.z)] : 0] : 0]; }),
+    S: [r3(sh.x), r3(sh.y), r3(sh.z), r3(sh.vx), r3(sh.vy), r3(sh.vz), sh.inFlight ? 1 : 0, sh.kind, r3(sh.speed), r3(sh.spin)], ev };
+}
+function netMatchEnd(w) {
+  const m = game.match;
+  Sound.whistle(true);
+  banner('GAME, SET & MATCH', `${game.players[w].name} chiến thắng`, 2.6);
+  game.players[w].celebrate = 4; game.players[1 - w].dejected = 3;
+  game.excite = 1; Sound.cheer(1.3);
+  MP.send({ t: 'end', w, st: m.stats, gs: m.gameScores, gm: m.games, lr: m.longestRally });
+  netRecordEnd(w);
+}
+function netRecordEnd(w) {
+  REC.onlinePlayed++;
+  if (w === game.meIdx) { REC.onlineWins++; unlock('online'); game.confetti = true; spawnConfetti(120); setTimeout(() => SND_RAW.fanfare(), 600); }
+  persist();
+  setTimeout(() => { if (game.mode === 'online' && game.running) showResult(w); }, 2400);
+}
+// ---- guest side ----
+function netEndGuest(d) {
+  const m = game.match; if (!m || game.mode !== 'online') return;
+  const ok = a => Array.isArray(a) && a.length === 2;
+  if (ok(d.st)) m.stats = d.st.map(x => ({ ...mkStats(), ...x }));
+  if (Array.isArray(d.gs)) m.gameScores = d.gs;
+  if (ok(d.gm)) m.games = d.gm;
+  m.longestRally = +d.lr || 0; m.winner = d.w ? 1 : 0;
+  netRecordEnd(m.winner);
+}
+function netApplyEvent(a) {
+  if (!Array.isArray(a)) return;
+  const k = a[0], v = a.slice(1);
+  switch (k) {
+    case 'snd': { const f = SND_RAW[v[0]]; if (typeof f === 'function') f(...v.slice(1)); break; }
+    case 'sparks': spawnSparks(...v); break;
+    case 'dust': spawnDust(...v); break;
+    case 'feathers': spawnFeathers(...v); break;
+    case 'popup': popup(...v); break;
+    case 'shake': addShake(v[0]); break;
+    case 'slowmo': slowmo(v[0], v[1]); break;
+    case 'banner': { const me = netMe(); banner(v[0], v[1], v[2], /POINT/.test(v[0]) && me ? v[1] !== me.name : v[3]); break; }
+    case 'mark': game.marks.push({ x: v[0], z: v[1], t: 0, ok: v[2] }); break;
+    case 'qual': { const p = game.players[v[0]]; if (p) { p.lastQual = v[1]; p.lastQualT = game.real; } break; }
+  }
+}
+function netApplySnapshot(d) {
+  if (game.mode !== 'online' || !game.running || !game.match || !Array.isArray(d.P)) return;
+  const r = game.rally, m = game.match, sh = game.shuttle;
+  const phCh = r.phase !== d.ph, svCh = r.server !== d.sv, rcCh = r.count !== d.rc;
+  r.phase = d.ph; r.t = d.rt; r.server = d.sv; r.lastHitter = d.lh; r.count = d.rc; r.netFault = !!d.nf; r.boxSign = d.bs;
+  let bump = -1; for (let i = 0; i < 2; i++) if (m.points[i] !== d.pt[i] && d.pt[i] > 0) bump = i;
+  const gmCh = m.games[0] !== d.gm[0] || m.games[1] !== d.gm[1] || m.gameNo !== d.gn || m.points[0] !== d.pt[0] || m.points[1] !== d.pt[1];
+  m.points = d.pt.slice(); m.games = d.gm.slice(); m.gameNo = d.gn;
+  if (gmCh || svCh || phCh) updateScoreboard(bump); else if (rcCh) updateRallyBox();
+  if (phCh) { updateHint(); if (d.ph === 'serve' || d.ph === 'intro') sh.trail.length = 0; }
+  game.timeScale = d.ts; game.excite = d.ex; game.netWob = Math.max(game.netWob, d.nw);
+  d.P.forEach((a, i) => {
+    const p = game.players[i]; if (!p || !Array.isArray(a)) return;
+    p.nt = { x: a[0], y: a[1], z: a[2], at: game.real };
+    if (!p.ntInit) { p.x = a[0]; p.y = a[1]; p.z = a[2]; p.ntInit = true; }
+    p.vx = a[3]; p.vy = a[4]; p.vz = a[5]; p.stamina = a[6]; p.celebrate = a[7]; p.dejected = a[8]; p.lunge = a[9]; p.lungeF = a[10]; p.lungeS = a[11];
+    const w = a[12];
+    if (!w) p.swing = null;
+    else {
+      const c = w[5] ? { x: w[5][0], y: w[5][1], z: w[5][2] } : null;
+      if (!p.swing || p.swing.act !== w[0] || Math.abs(p.swing.t - w[1]) > 0.12) p.swing = { act: w[0], t: w[1], active: 0.24, hit: !!w[2], post: w[3], form: w[4], contact: c };
+      else { p.swing.hit = !!w[2]; p.swing.form = w[4]; p.swing.contact = c; if (w[2] && Math.abs(p.swing.post - w[3]) > 0.12) p.swing.post = w[3]; }
+    }
+  });
+  const S = d.S;
+  if (Array.isArray(S)) {
+    sh.x = S[0]; sh.y = S[1]; sh.z = S[2]; sh.vx = S[3]; sh.vy = S[4]; sh.vz = S[5]; sh.inFlight = !!S[6]; sh.kind = S[7]; sh.speed = S[8]; sh.spin = S[9];
+    if (sh.inFlight) {
+      // the snapshot is ~half a round-trip old: fast-forward the shuttle so the guest sees the host's present
+      const n = Math.min(16, Math.round(MP.lat * GAME_SPEED * game.timeScale / DT));
+      for (let i = 0; i < n && sh.y > 0; i++) netStepShuttle();
+      computePath(); MP.sacc = 0;
+    }
+  }
+  if (Array.isArray(d.ev)) for (const e of d.ev) netApplyEvent(e);
+}
+function netStepShuttle() {
+  const sh = game.shuttle, sp = Math.sqrt(sh.vx * sh.vx + sh.vy * sh.vy + sh.vz * sh.vz), k = KD * sp;
+  sh.vx -= k * sh.vx * DT; sh.vy -= (G + k * sh.vy) * DT; sh.vz -= k * sh.vz * DT;
+  sh.x += sh.vx * DT; sh.y += sh.vy * DT; sh.z += sh.vz * DT; if (sh.y < 0) sh.y = 0;
+  sh.step++; sh.spin += sp * DT * 2.2; sh.flightT += DT;
+  if ((++sh.trailTick & 1) === 0) { sh.trail.push(sh.x, sh.y, sh.z); if (sh.trail.length > 54) sh.trail.splice(0, 3); }
+}
+function netGuestUpdate(gdt) {
+  game.time += gdt;
+  const r = game.rally, sh = game.shuttle; if (!r) return;
+  r.t += gdt;
+  const bl = Math.min(1, gdt * 16);
+  for (const p of game.players) {
+    if (p.nt) {
+      const age = Math.min(0.3, (game.real - p.nt.at + MP.lat) * GAME_SPEED * game.timeScale);
+      const tx = p.nt.x + p.vx * age, tz = p.nt.z + p.vz * age;
+      const ty = p.nt.y > 0 || p.vy > 0 ? Math.max(0, p.nt.y + p.vy * age - 7.5 * age * age) : 0;
+      if (Math.abs(tx - p.x) + Math.abs(tz - p.z) > 2) { p.x = tx; p.z = tz; }
+      p.x += (tx - p.x) * bl; p.z += (tz - p.z) * bl; p.y += (ty - p.y) * Math.min(1, bl * 1.5);
+    }
+    p.runPhase += Math.hypot(p.vx, p.vz) * gdt * 2.7; p.anim += gdt;
+    if (p.swing) { const w = p.swing; w.t += gdt; if (w.hit) { w.post += gdt; if (w.post > 0.26) p.swing = null; } else if (w.t > w.active + 0.2) p.swing = null; }
+    p.celebrate = Math.max(0, p.celebrate - gdt); p.dejected = Math.max(0, p.dejected - gdt); p.lunge = Math.max(0, p.lunge - gdt * 2.2);
+  }
+  if (r.phase === 'serve' || r.phase === 'intro') holdShuttleAtServer();
+  else if (sh.inFlight) { MP.sacc += gdt; let n = 0; while (MP.sacc >= DT && n < 16) { MP.sacc -= DT; n++; if (sh.y > 0) netStepShuttle(); } }
+  const me = netMe();
+  if (me) { if (r.phase === 'rally') updateIdeal(me); else me.reachable = false; }
+  updateParticles(gdt);
+}
+function netTick() {
+  if (!MP.open) return;
+  const now = performance.now();
+  if (now - MP.pingT > 1000) { MP.pingT = now; MP.send({ t: 'ping', c: now }); }
+  if (MP.lastRecv && now - MP.lastRecv > 9000) { netLost('Mất kết nối với đối thủ'); return; }
+  if (game.mode !== 'online' || !game.running) return;
+  if (MP.role === 'guest') MP.sendInput(false);
+  else if (now - MP.sendT >= 33) { MP.sendT = now; MP.send(netSnapshot()); }
+}
+// ---- lobby screen ----
+function openOnline(role, code) {
+  OL.role = role; OL.code = code || ''; OL.char = ST.char; OL.points = ST.points; OL.games = ST.games;
+  if (!MP.role) { OL.status = 'idle'; OL.err = ''; OL.link = ''; }
+  renderOnline(); showScreen('scrOnline');
+  if (role === 'guest') netJoin(OL.code);
+}
+function renderOnline() {
+  const el = $('#onlinePanel'), host = OL.role === 'host';
+  el.innerHTML = `<h2>${host ? 'THÁCH ĐẤU <span>ONLINE</span>' : 'LỜI <span>THÁCH ĐẤU</span>'}</h2>
+    <p class="sub">${host ? 'Tạo link rồi gửi cho bạn bè qua Zalo, Messenger… Khi bạn ấy mở link, hai máy kết nối trực tiếp với nhau và bạn bấm Bắt đầu.' : 'Bạn được mời vào một trận cầu lông online. Đặt tên, chọn ảnh mặt và tay vợt rồi chờ chủ phòng bắt đầu.'}</p>
+    <div id="olStat"></div>
+    <div class="profs">${profHTML(1, 'Hồ sơ của bạn (ảnh mặt ghép lên nhân vật)')}</div>
+    <h4>Tay vợt</h4><div class="cgrid" id="olChars">${CHARS.map(c => charCard(c, c.id === OL.char)).join('')}</div>
+    ${host ? `<div class="opts"><div><h4>Số điểm mỗi game</h4>${pills('points', [[7, '7 điểm'], [11, '11 điểm'], [21, '21 điểm']], OL.points)}</div>
+      <div><h4>Thể thức</h4>${pills('games', [[1, '1 game'], [3, 'Best of 3']], OL.games)}</div></div>` : ''}
+    <div class="actions" id="olAct"></div>`;
+  paintPortraits(el);
+  bindProf(el, netSendProfile);
+  el.querySelector('#olChars').addEventListener('click', e => {
+    const b = e.target.closest('.ccard'); if (!b) return; Sound.ui();
+    OL.char = ST.char = b.dataset.id; persist();
+    el.querySelectorAll('#olChars .ccard').forEach(x => x.classList.toggle('sel', x === b)); netSendProfile();
+  });
+  if (host) bindPills(el, (k, v) => { OL[k] = ST[k] = +v; persist(); netSendProfile(); onlineRender(); });
+  onlineRender();
+}
+function onlineRender() {
+  const st = $('#olStat'), act = $('#olAct'); if (!st || !act) return;
+  const host = OL.role === 'host', opp = MP.opp;
+  const oppCard = (o, lbl) => { const ch = charById(o.char); return `<div class="oppc" style="--c:${ch.color}">${faceHTML(o.avatar, ch)}<span><small>${lbl}</small><b>${esc(o.name)}</b><em>${esc(ch.name)} · ${esc(ch.style)}</em></span></div>`; };
+  let s = '', a = `<button class="btn ghost" id="olBack">← ${MP.role ? 'Huỷ & về menu' : 'Quay lại'}</button>`;
+  if (touchActive && !document.fullscreenElement && !document.webkitFullscreenElement) a += `<button class="btn" id="olFull">⛶ Toàn màn hình</button>`;
+  if (OL.status === 'error') {
+    s = `<div class="ostat err">⚠️ ${esc(OL.err)}</div>`;
+    a += host ? `<button class="btn primary" id="olCreate">↻ Tạo link mới</button>` : `<button class="btn primary" id="olRetry">↻ Thử kết nối lại</button>`;
+  } else if (OL.status === 'loading') s = `<div class="ostat"><i class="spin"></i>${host ? 'Đang tạo phòng…' : 'Đang kết nối tới người thách đấu…'}</div>`;
+  else if (host && OL.status === 'idle') a += `<button class="btn primary" id="olCreate">🔗 Tạo link thách đấu</button>`;
+  else if (host) {
+    s = `<div class="ostat"><b>Link thách đấu – gửi cho đối thủ</b><div class="linkbox"><input readonly id="olLink" value="${esc(OL.link)}">
+      <button class="btn" id="olCopy">📋 Sao chép</button>${navigator.share ? '<button class="btn" id="olShare">📤 Chia sẻ</button>' : ''}</div>
+      ${opp ? oppCard(opp, 'Đối thủ đã vào phòng') : '<span><i class="spin"></i>Đang chờ đối thủ mở link… (giữ trang này mở)</span>'}</div>`;
+    if (opp && MP.open) a += `<button class="btn primary" id="olStart">▶ Bắt đầu trận đấu</button>`;
+  } else {
+    s = `<div class="ostat">${opp ? oppCard(opp, 'Người thách đấu') + `<p class="ow"><i class="spin"></i>Đã kết nối · chờ chủ phòng bấm Bắt đầu · ${OL.points} điểm${OL.games > 1 ? ' · Best of 3' : ''}</p>`
+      : '<i class="spin"></i>Đã kết nối, đang nhận thông tin phòng…'}</div>`;
+  }
+  st.innerHTML = s; act.innerHTML = a; paintPortraits(st);
+  const on = (id, f) => { const b = act.querySelector(id) || st.querySelector(id); if (b) b.addEventListener('click', () => { Sound.resume(); Sound.ui(); f(b); }); };
+  on('#olBack', () => { netClose(true); showScreen('scrMenu'); Sound.music('menu'); });
+  on('#olFull', () => { autoFull(); setTimeout(onlineRender, 400); });
+  on('#olCreate', () => netHost());
+  on('#olRetry', () => netJoin(OL.code));
+  on('#olStart', () => netStartHost());
+  on('#olCopy', b => {
+    const done = () => { b.textContent = '✓ Đã sao chép'; setTimeout(() => { b.textContent = '📋 Sao chép'; }, 1600); };
+    const legacy = () => { const i = $('#olLink'); i.select(); try { document.execCommand('copy'); } catch (e) { /* ignore */ } done(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(OL.link).then(done, legacy); else legacy();
+  });
+  on('#olShare', () => { navigator.share({ title: 'KURO BADMINTON ARENA', text: `${myName(charById(OL.char))} thách bạn một trận cầu lông online! 🏸`, url: OL.link }).catch(() => {}); });
+}
 
 // ---------- Boot ----------
 resize();
 syncSoundBtn();
 startDemo();
 showScreen('scrMenu');
+loadCharFaces();
+{ const rc = (new URLSearchParams(location.search).get('room') || '').toLowerCase(); if (/^[a-z0-9]{6}$/.test(rc)) openOnline('guest', rc); }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => buildArena());
 requestAnimationFrame(t => { lastT = t; requestAnimationFrame(frame); });
 
 // Debug / test hook (harmless in production)
-window.KBA = { game, startMatch, startDrill, CHARS, DIFF, charById, playerAction, touchIn, fixedUpdate,
+window.KBA = { game, MP, Sound, startMatch, startDrill, CHARS, DIFF, charById, playerAction, touchIn, fixedUpdate,
   simulate(sec) { const n = Math.round(sec / DT); for (let i = 0; i < n; i++) fixedUpdate(DT); } };
 })();
 </script>
