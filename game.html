@@ -6,6 +6,10 @@
 <title>KURO BADMINTON ARENA · Kuro Open Winter 2026</title>
 <meta name="description" content="KURO BADMINTON ARENA – game cầu lông arcade 2.5D của giải Kuro Open Winter 2026. Chơi ngay trên trình duyệt." />
 <meta name="theme-color" content="#040a1e" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Kuro Arena" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -925,7 +929,7 @@ function unlock(id) {
   if (REC.ach[id] || game.mode === 'demo') return;
   const a = ACH.find(x => x.id === id); if (!a) return;
   REC.ach[id] = Date.now(); persist();
-  $('#toast .ti').textContent = a.i; $('#toastText').textContent = a.name;
+  $('#toast .ti').textContent = a.i; $('#toast small').textContent = 'Thành tích mới'; $('#toastText').textContent = a.name;
   const t = $('#toast'); t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
   Sound.score(true);
 }
@@ -2439,10 +2443,18 @@ function showResultTraining(d, prev) {
   showScreen('scrResult');
 }
 // --- Buttons ---
+const isIOSNoFull = () => !document.documentElement.requestFullscreen && !document.documentElement.webkitRequestFullscreen
+  && /iPhone|iPod|iPad|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 0 && !navigator.standalone;
+function iosFullTip() {
+  $('#toast .ti').textContent = '📱'; $('#toast small').textContent = 'iPhone: chơi toàn màn hình';
+  $('#toastText').innerHTML = 'Bấm nút Chia sẻ <b>⬆︎</b> của Safari → <b>Thêm vào MH chính</b>,<br>rồi mở game từ biểu tượng Kuro Arena.';
+  const t = $('#toast'); t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.classList.remove('show'); $('#toast small').textContent = 'Thành tích mới'; }, 6500);
+}
 function toggleFullscreen() {
   const d = document, el = d.documentElement;
   if (!d.fullscreenElement && !d.webkitFullscreenElement) {
     const rq = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!rq && isIOSNoFull()) { iosFullTip(); return; }
     if (rq) { const pr = rq.call(el); if (pr && pr.catch) pr.catch(() => {}); }
     try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (e) { /* unsupported */ }
   } else { const ex = d.exitFullscreen || d.webkitExitFullscreen; if (ex) ex.call(d); }
@@ -2476,11 +2488,11 @@ const avCache = {};
 const AV_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
 // Faces of the five Kuro players, cropped from the tournament photos in img/ (same files as index.html)
 const FACE_SRC = {
-  an: ['img/z7238788029070_fbe3bf347e7e5570e3deb86f3b43c6df.jpg', 0.455, 0.495, 0.15],
+  an: ['img/z7238788028452_047008e38afb300c7ed524fb352bc698.jpg', 0.28, 0.40, 0.6],
   duc: ['img/z7238788029590_18135496fc86f324c7b9b2d03f87463f.jpg', 0.40, 0.44, 0.7],
   kien: ['img/z7238788308541_6354bc98eb00357f875164b179409902.jpg', 0.52, 0.235, 0.74],
   hoan: ['img/z7238788028411_90e318ef2c22b07d5e6b842fadaec364.jpg', 0.525, 0.35, 0.6],
-  quang: ['img/z7238788028452_047008e38afb300c7ed524fb352bc698.jpg', 0.28, 0.40, 0.6],
+  quang: ['img/z7238788028452_047008e38afb300c7ed524fb352bc698.jpg', 0.745, 0.43, 0.38],
 };
 const charFace = {};
 function loadCharFaces() {
@@ -2925,7 +2937,7 @@ function onlineRender() {
   st.innerHTML = s; act.innerHTML = a; paintPortraits(st);
   const on = (id, f) => { const b = act.querySelector(id) || st.querySelector(id); if (b) b.addEventListener('click', () => { Sound.resume(); Sound.ui(); f(b); }); };
   on('#olBack', () => { netClose(true); showScreen('scrMenu'); Sound.music('menu'); });
-  on('#olFull', () => { autoFull(); setTimeout(onlineRender, 400); });
+  on('#olFull', () => { toggleFullscreen(); setTimeout(onlineRender, 400); });
   on('#olCreate', () => netHost());
   on('#olRetry', () => netJoin(OL.code));
   on('#olStart', () => netStartHost());
